@@ -14,7 +14,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 40px;
+      padding: 20px 16px 40px;
     }
     .container {
       width: 100%;
@@ -29,7 +29,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -54,14 +54,63 @@
       background-color: #34d399;
       box-shadow: 0 0 8px #34d399;
     }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(13, 33, 23, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #a7f3d0 0%, #34d399 100%);
+      color: #04130b;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Tab Content Panels */
+    .tab-panel {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Robot Avatar Container */
     .avatar-ring {
-      width: 130px;
-      height: 130px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       padding: 6px;
       border: 2px solid #22c55e;
-      box-shadow: 0 0 30px rgba(34, 197, 94, 0.22);
-      margin-bottom: 20px;
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -77,7 +126,7 @@
       justify-content: center;
       font-size: 42px;
     }
-    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+
     .category-tag {
       padding: 6px 16px;
       border-radius: 999px;
@@ -91,32 +140,51 @@
       margin-bottom: 12px;
     }
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 22px; }
+    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 20px; }
+
     .info-card {
       width: 100%;
       background: rgba(13, 33, 23, 0.65);
       border: 1px solid rgba(52, 211, 153, 0.18);
       border-radius: 18px;
       padding: 20px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+    .info-card.left-align { text-align: left; }
     .info-card h2 { font-size: 18px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
     .info-card h2 span { color: #34d399; display: block; }
-    .info-card p { font-size: 13px; line-height: 1.5; color: #9ca3af; }
+    .info-card h3 { font-size: 15px; font-weight: 700; color: #34d399; margin-bottom: 6px; }
+    .info-card p { font-size: 13px; line-height: 1.55; color: #9ca3af; }
 
-    /* Links Stack */
+    .feature-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature-list li {
+      font-size: 13px;
+      color: #d1fae5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    /* Buttons */
     .links-stack {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .btn {
       width: 100%;
@@ -124,7 +192,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 16px 20px;
+      padding: 15px 20px;
       border-radius: 14px;
       font-size: 14px;
       font-weight: 700;
@@ -134,8 +202,6 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-
-    /* Primary CTA (Buy Bot - Inactive / Coming Soon) */
     .btn-primary {
       background: linear-gradient(90deg, #a7f3d0 0%, #34d399 100%);
       color: #04130b;
@@ -143,8 +209,6 @@
       border: none;
       box-shadow: 0 8px 24px rgba(52, 211, 153, 0.25);
     }
-
-    /* Secondary Links (Telegram & YouTube) */
     .btn-secondary {
       background: rgba(13, 33, 23, 0.85);
       border: 1px solid rgba(52, 211, 153, 0.25);
@@ -155,7 +219,6 @@
       border-color: #34d399;
     }
 
-    /* Toast Notification for Buy Bot Button */
     .toast {
       display: none;
       width: 100%;
@@ -175,7 +238,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .grid-card {
       background: rgba(13, 33, 23, 0.65);
@@ -188,17 +251,20 @@
     .grid-card h3 { font-size: 12.5px; font-weight: 600; color: #e5e7eb; }
 
     .disclaimer {
+      width: 100%;
       font-size: 10.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #6b7280;
       text-align: center;
-      padding-top: 12px;
+      padding-top: 14px;
+      margin-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Top Header -->
     <div class="top-bar">
       <span>ALGO A1</span>
       <div class="status-pill">
@@ -207,65 +273,76 @@
       </div>
     </div>
 
-    <div class="avatar-ring">
-      <div class="avatar-inner">
-        🤖
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('home', this)">Home</button>
+      <button type="button" class="tab-btn" onclick="switchTab('product', this)">Product</button>
+      <button type="button" class="tab-btn" onclick="switchTab('about', this)">About</button>
+      <button type="button" class="tab-btn" onclick="switchTab('contact', this)">Contact</button>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <div id="tab-home" class="tab-panel active">
+      <div class="avatar-ring">
+        <div class="avatar-inner">🤖</div>
+      </div>
+
+      <div class="category-tag">AUTOMATED TRADING BOT</div>
+      <h1>ALGO A1</h1>
+      <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
+
+      <div class="info-card">
+        <h2>
+          Rule-based automation.
+          <span>Live forward-tested.</span>
+        </h2>
+        <p>
+          Track our live forward-testing ledger on Telegram, watch system walkthroughs on YouTube, or join early testing access.
+        </p>
+      </div>
+
+      <div class="links-stack">
+        <!-- 1. Telegram Button at Top -->
+        <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary">
+          ✈️ JOIN TELEGRAM CHANNEL
+        </a>
+
+        <!-- 2. Buy Algo A1 Button Second -->
+        <button type="button" onclick="showNotice('buyNoticeHome')" class="btn btn-secondary">
+          ⚡ BUY ALGO A1 BOT
+        </button>
+        <div id="buyNoticeHome" class="toast">
+          🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.
+        </div>
+
+        <!-- 3. YouTube Button Third -->
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-secondary">
+          ▶️ WATCH ON YOUTUBE
+        </a>
+      </div>
+
+      <div class="grid">
+        <div class="grid-card">
+          <span>🔍</span>
+          <h3>Forward-Testing Ledger</h3>
+        </div>
+        <div class="grid-card">
+          <span>🛡️</span>
+          <h3>100% User Control</h3>
+        </div>
       </div>
     </div>
 
-    <div class="category-tag">AUTOMATED TRADING BOT</div>
-    <h1>ALGO A1</h1>
-    <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
+    <!-- TAB 2: PRODUCT -->
+    <div id="tab-product" class="tab-panel">
+      <div class="category-tag">SOFTWARE OVERVIEW</div>
+      <h1>ALGO A1 BOT</h1>
+      <p class="subtitle">Automated Execution Software</p>
 
-    <div class="info-card">
-      <h2>
-        Rule-based automation.
-        <span>Live forward-tested.</span>
-      </h2>
-      <p>
-        Track our live forward-testing ledger on Telegram, watch system walkthroughs on YouTube, or join early testing access.
-      </p>
-    </div>
-
-    <!-- Action Links -->
-    <div class="links-stack">
-      <button type="button" onclick="showNotice()" class="btn btn-primary">
-        ⚡ BUY ALGO A1 BOT
-      </button>
-      <div id="buyNotice" class="toast">
-        🎁 Public access &amp; free testing launching soon! Join Telegram below for updates.
-      </div>
-
-      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-secondary">
-        ✈️ JOIN TELEGRAM CHANNEL
-      </a>
-
-      <a href="https://youtube.com/@algo_a1_youtube?si=URkLOo0ajDm3Fc1c" target="_blank" rel="noopener" class="btn btn-secondary">
-        ▶️ WATCH ON YOUTUBE
-      </a>
-    </div>
-
-    <div class="grid">
-      <div class="grid-card">
-        <span>🔍</span>
-        <h3>Forward-Testing Ledger</h3>
-      </div>
-      <div class="grid-card">
-        <span>🛡️</span>
-        <h3>100% User Control</h3>
-      </div>
-    </div>
-
-    <p class="disclaimer">
-      Disclaimer: Algo A1 is an automated trading software tool for educational and tracking purposes only. No signal selling, no account handling, and not SEBI-registered investment advice.
-    </p>
-  </div>
-
-  <script>
-    function showNotice() {
-      var notice = document.getElementById('buyNotice');
-      notice.style.display = (notice.style.display === 'block') ? 'none' : 'block';
-    }
-  </script>
-</body>
-</html>
+      <div class="info-card left-align">
+        <h3>How Algo A1 Works</h3>
+        <p>
+          Algo A1 removes manual hesitation by executing predefined technical rules automatically while keeping 100% of funds in your own account.
+        </p>
+        <ul class="feature-list">
+          <li>✅ <strong>Rule-Based Logic:</strong> Strict entry, exit, and risk parameters without emotional overrides.</li>
