@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algo A1 | Automated Trading Bot</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #0e3824 0%, #07140e 45%, #040a07 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8ba396;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 48, 32, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #d1fae5;
+      font-weight: 600;
+      font-size: 10px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .avatar-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      padding: 6px;
+      border: 2px solid #22c55e;
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.22);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #064e3b);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .category-tag {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 48, 32, 0.7);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      color: #a7f3d0;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .subtitle { font-size: 13px; color: #9ca3af; margin-bottom: 22px; }
+    .info-card {
+      width: 100%;
+      background: rgba(13, 33, 23, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+    }
+    .info-card h2 { font-size: 18px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+    .info-card h2 span { color: #34d399; display: block; }
+    .info-card p { font-size: 13px; line-height: 1.5; color: #9ca3af; }
+
+    /* Links Stack */
+    .links-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* Primary CTA (Buy Bot - Inactive / Coming Soon) */
+    .btn-primary {
+      background: linear-gradient(90deg, #a7f3d0 0%, #34d399 100%);
+      color: #04130b;
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 8px 24px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Secondary Links (Telegram & YouTube) */
+    .btn-secondary {
+      background: rgba(13, 33, 23, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #ecfdf5;
+    }
+    .btn-secondary:hover {
+      background: rgba(20, 50, 35, 0.95);
+      border-color: #34d399;
+    }
+
+    /* Toast Notification for Buy Bot Button */
+    .toast {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: -4px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Bottom Grid */
+    .grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .grid-card {
+      background: rgba(13, 33, 23, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+    }
+    .grid-card span { font-size: 18px; display: block; margin-bottom: 6px; }
+    .grid-card h3 { font-size: 12.5px; font-weight: 600; color: #e5e7eb; }
+
+    .disclaimer {
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: #6b7280;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span>ALGO A1</span>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>OFFICIAL</span>
+      </div>
+    </div>
+
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        🤖
+      </div>
+    </div>
+
+    <div class="category-tag">AUTOMATED TRADING BOT</div>
+    <h1>ALGO A1</h1>
+    <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
+
+    <div class="info-card">
+      <h2>
+        Rule-based automation.
+        <span>Live forward-tested.</span>
+      </h2>
+      <p>
+        Track our live forward-testing ledger on Telegram, watch system walkthroughs on YouTube, or join early testing access.
+      </p>
+    </div>
+
+    <!-- Action Links -->
+    <div class="links-stack">
+      <button type="button" onclick="showNotice()" class="btn btn-primary">
+        ⚡ BUY ALGO A1 BOT
+      </button>
+      <div id="buyNotice" class="toast">
+        🎁 Public access &amp; free testing launching soon! Join Telegram below for updates.
+      </div>
+
+      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-secondary">
+        ✈️ JOIN TELEGRAM CHANNEL
+      </a>
+
+      <a href="https://youtube.com/@algo_a1_youtube?si=URkLOo0ajDm3Fc1c" target="_blank" rel="noopener" class="btn btn-secondary">
+        ▶️ WATCH ON YOUTUBE
+      </a>
+    </div>
+
+    <div class="grid">
+      <div class="grid-card">
+        <span>🔍</span>
+        <h3>Forward-Testing Ledger</h3>
+      </div>
+      <div class="grid-card">
+        <span>🛡️</span>
+        <h3>100% User Control</h3>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Disclaimer: Algo A1 is an automated trading software tool for educational and tracking purposes only. No signal selling, no account handling, and not SEBI-registered investment advice.
+    </p>
+  </div>
+
+  <script>
+    function showNotice() {
+      var notice = document.getElementById('buyNotice');
+      notice.style.display = (notice.style.display === 'block') ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
