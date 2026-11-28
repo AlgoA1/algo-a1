@@ -32,9 +32,8 @@
   .feature-list li{font-size:13px;color:#d1fae5;display:flex;align-items:flex-start;gap:10px;line-height:1.45}
   .feature-list li .icon{flex-shrink:0}
   .links-stack{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:14px;font:700 13.5px inherit;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
-  .btn-stack{flex-direction:column;gap:2px;padding:12px 18px}
-  .btn-sub{font-size:10.5px;font-weight:500;opacity:.82;letter-spacing:.01em}
+  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:14px;font:700 13.5px inherit;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
+  .btn-sub{font-size:11px;font-weight:500;opacity:.82;letter-spacing:.01em}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;border:none;box-shadow:0 8px 24px rgba(52,211,153,.25)}
   .btn-secondary{background:rgba(13,33,23,.85);border:1px solid rgba(52,211,153,.25);color:#ecfdf5}
@@ -101,9 +100,9 @@
       </ul>
     </div>
     <div class="links-stack">
-      <button type="button" onclick="showNotice('indProd')" class="btn btn-secondary btn-stack"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
+      <button type="button" onclick="showNotice('indProd')" class="btn btn-secondary"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
       <div id="indProd" class="toast">🎁 Indicator access &amp; details launching soon! Join our Telegram channel for updates.</div>
-      <button type="button" onclick="showNotice('botProd')" class="btn btn-secondary btn-stack"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
+      <button type="button" onclick="showNotice('botProd')" class="btn btn-secondary"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
       <div id="botProd" class="toast">🎁 Public release &amp; pricing opening soon! Join our Telegram channel to get notified first.</div>
     </div>
   </div>
