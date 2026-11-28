@@ -7,42 +7,43 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:20px 16px 40px}
+  body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 28px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
-  .status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
+  .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
+  .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
-  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:5px;margin-bottom:24px}
-  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px 'Inter',sans-serif;padding:9px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px}
+  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px 'Inter',sans-serif;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s}
   .tab-btn.active{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;box-shadow:0 4px 12px rgba(52,211,153,.25)}
   .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;animation:fadeIn .25s ease}
   .tab-panel.active{display:flex}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  .avatar-ring{width:128px;height:128px;border-radius:50%;padding:6px;border:2px solid #22c55e;box-shadow:0 0 30px rgba(34,197,94,.25);margin-bottom:18px;display:flex;align-items:center;justify-content:center}
-  .avatar-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#10b981,#064e3b);display:flex;align-items:center;justify-content:center;font-size:44px}
-  .category-tag{padding:6px 16px;border-radius:999px;background:rgba(16,48,32,.7);border:1px solid rgba(52,211,153,.22);color:#a7f3d0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-  h1{font-size:26px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:6px}
-  .subtitle{font-size:13px;color:#9ca3af;margin-bottom:20px}
-  .info-card{width:100%;background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.18);border-radius:18px;padding:20px 18px;margin-bottom:18px}
+  .avatar-ring{width:104px;height:104px;border-radius:50%;padding:5px;border:2px solid #22c55e;box-shadow:0 0 26px rgba(34,197,94,.25);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
+  .avatar-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#10b981,#064e3b);display:flex;align-items:center;justify-content:center;font-size:38px}
+  .category-tag{padding:5px 14px;border-radius:999px;background:rgba(16,48,32,.7);border:1px solid rgba(52,211,153,.22);color:#a7f3d0;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:4px}
+  .subtitle{font-size:12.5px;color:#9ca3af;margin-bottom:14px}
+  .info-card{width:100%;background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.18);border-radius:16px;padding:16px;margin-bottom:14px}
   .info-card.left{text-align:left}
-  .info-card h2{font-size:18px;font-weight:700;line-height:1.35;margin-bottom:8px}
+  .info-card h2{font-size:17px;font-weight:700;line-height:1.3;margin-bottom:6px}
   .info-card h2 span{color:#34d399;display:block}
   .info-card h3{font-size:15px;font-weight:700;color:#34d399;margin-bottom:6px}
-  .info-card p{font-size:13px;line-height:1.55;color:#9ca3af}
+  .info-card p{font-size:12.5px;line-height:1.5;color:#9ca3af}
   .feature-list{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .feature-list li{font-size:13px;color:#d1fae5;display:flex;align-items:flex-start;gap:8px;line-height:1.45}
-  .links-stack{width:100%;display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:14px;font:700 14px 'Inter',sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
+  .links-stack{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:14px;font:700 13.5px 'Inter',sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;border:none;box-shadow:0 8px 24px rgba(52,211,153,.25)}
   .btn-secondary{background:rgba(13,33,23,.85);border:1px solid rgba(52,211,153,.25);color:#ecfdf5}
   .btn-secondary:hover{background:rgba(20,50,35,.95);border-color:#34d399}
-  .toast{display:none;width:100%;padding:10px 14px;margin-top:-4px;border-radius:10px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;font-size:12px;font-weight:500}
-  .grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-  .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:14px;text-align:left}
-  .grid-card span{font-size:18px;display:block;margin-bottom:6px}
-  .grid-card h3{font-size:12.5px;font-weight:600;color:#e5e7eb}
-  .disclaimer{width:100%;font-size:10.5px;line-height:1.55;color:#6b7280;text-align:center;padding-top:14px;margin-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+  .toast{display:none;width:100%;padding:10px 14px;margin-top:-2px;border-radius:10px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;font-size:12px;font-weight:500}
+  .grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:12px;text-align:left}
+  .grid-card span{font-size:16px;display:block;margin-bottom:4px}
+  .grid-card h3{font-size:12px;font-weight:600;color:#e5e7eb}
+  .disclaimer{width:100%;font-size:11px;line-height:1.5;color:#9ca3af;background:rgba(13,33,23,.45);border:1px solid rgba(52,211,153,.14);border-radius:12px;padding:12px;text-align:left}
+  .disclaimer strong{color:#d1fae5}
 </style>
 </head>
 <body>
@@ -59,7 +60,6 @@
     <button type="button" class="tab-btn" onclick="switchTab('contact',this)">Contact</button>
   </div>
 
-  <!-- HOME TAB -->
   <div id="tab-home" class="tab-panel active">
     <div class="avatar-ring"><div class="avatar-inner">🤖</div></div>
     <div class="category-tag">AUTOMATED TRADING BOT</div>
@@ -84,7 +84,6 @@
     </div>
   </div>
 
-  <!-- PRODUCT TAB -->
   <div id="tab-product" class="tab-panel">
     <div class="category-tag">SOFTWARE OVERVIEW</div>
     <h1>ALGO A1 BOT</h1>
@@ -106,7 +105,6 @@
     </div>
   </div>
 
-  <!-- ABOUT TAB -->
   <div id="tab-about" class="tab-panel">
     <div class="category-tag">OUR MISSION</div>
     <h1>ABOUT ALGO A1</h1>
@@ -125,7 +123,6 @@
     </div>
   </div>
 
-  <!-- CONTACT TAB -->
   <div id="tab-contact" class="tab-panel">
     <div class="category-tag">GET IN TOUCH</div>
     <h1>CONTACT US</h1>
@@ -140,4 +137,22 @@
     </div>
   </div>
 
-  <p class="disclaimer">
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> Under the FEMA Act, Indian users are not allowed to trade forex. The software bots &amp; Pine Scripts indicator are built specially for global traders, not for Indian traders. Indian traders can use the Pine Script indicator to trade only on FIU &amp; SEBI-registered platforms in compliance with local broker rules. Previous stats don't guarantee future results. The coded software is for your personal &amp; educational use only, and you are solely responsible for your profits-losses and any technical or broker execution risks. No signal selling, no account handling, and not SEBI-registered investment advice.
+  </div>
+</div>
+
+<script>
+  function switchTab(tab,btn){
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    btn.classList.add('active');
+  }
+  function showNotice(id){
+    const el=document.getElementById(id);
+    el.style.display=el.style.display==='block'?'none':'block';
+  }
+</script>
+</body>
+</html>
