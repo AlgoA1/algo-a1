@@ -4,16 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Algo A1 | Automated Trading Bot</title>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 28px}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 32px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
   .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
   .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
   .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px}
-  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px 'Inter',sans-serif;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s}
   .tab-btn.active{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;box-shadow:0 4px 12px rgba(52,211,153,.25)}
   .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;animation:fadeIn .25s ease}
   .tab-panel.active{display:flex}
@@ -32,7 +31,7 @@
   .feature-list{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:10px}
   .feature-list li{font-size:13px;color:#d1fae5;display:flex;align-items:flex-start;gap:8px;line-height:1.45}
   .links-stack{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:14px;font:700 13.5px 'Inter',sans-serif;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
+  .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:14px;font:700 13.5px inherit;letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:.15s}
   .btn:hover{transform:translateY(-2px)}
   .btn-primary{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;border:none;box-shadow:0 8px 24px rgba(52,211,153,.25)}
   .btn-secondary{background:rgba(13,33,23,.85);border:1px solid rgba(52,211,153,.25);color:#ecfdf5}
@@ -42,8 +41,8 @@
   .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:12px;text-align:left}
   .grid-card span{font-size:16px;display:block;margin-bottom:4px}
   .grid-card h3{font-size:12px;font-weight:600;color:#e5e7eb}
-  .disclaimer{width:100%;font-size:11px;line-height:1.5;color:#9ca3af;background:rgba(13,33,23,.45);border:1px solid rgba(52,211,153,.14);border-radius:12px;padding:12px;text-align:left}
-  .disclaimer strong{color:#d1fae5}
+  .disclaimer{width:100%;font-size:11px;line-height:1.55;color:#d1fae5;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:14px;text-align:left}
+  .disclaimer strong{color:#34d399}
 </style>
 </head>
 <body>
@@ -72,10 +71,10 @@
     </div>
 
     <div class="links-stack">
-      <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary">✈️ JOIN TELEGRAM CHANNEL</a>
+      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">✈️ JOIN TELEGRAM CHANNEL</a>
       <button type="button" onclick="showNotice('buyHome')" class="btn btn-secondary">⚡ BUY ALGO A1 BOT</button>
       <div id="buyHome" class="toast">🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.</div>
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-secondary">▶️ WATCH ON YOUTUBE</a>
+      <a href="https://youtube.com/@algo_a1_youtube?si=URkLOo0ajDm3Fc1c" target="_blank" rel="noopener" class="btn btn-secondary">▶️ WATCH ON YOUTUBE</a>
     </div>
 
     <div class="grid">
@@ -99,7 +98,7 @@
       </ul>
     </div>
     <div class="links-stack">
-      <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary">✈️ JOIN TELEGRAM CHANNEL</a>
+      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">✈️ JOIN TELEGRAM CHANNEL</a>
       <button type="button" onclick="showNotice('buyProd')" class="btn btn-secondary">⚡ BUY ALGO A1 BOT</button>
       <div id="buyProd" class="toast">🎁 Public release &amp; pricing opening soon! Join our Telegram channel above to get notified first.</div>
     </div>
@@ -132,8 +131,8 @@
       <p>Reach out through our official channels below. Beware of fake impersonator accounts—we never DM first asking for money.</p>
     </div>
     <div class="links-stack">
-      <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary">✈️ MESSAGE / UPDATES ON TELEGRAM</a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-secondary">▶️ COMMENT &amp; WATCH ON YOUTUBE</a>
+      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">✈️ MESSAGE / UPDATES ON TELEGRAM</a>
+      <a href="https://youtube.com/@algo_a1_youtube?si=URkLOo0ajDm3Fc1c" target="_blank" rel="noopener" class="btn btn-secondary">▶️ COMMENT &amp; WATCH ON YOUTUBE</a>
     </div>
   </div>
 
