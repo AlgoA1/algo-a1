@@ -44,15 +44,10 @@
   .btn-secondary:hover{background:rgba(20,50,35,.95);border-color:#34d399}
   .toast{display:none;width:100%;padding:10px 14px;margin-top:-2px;border-radius:10px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;font-size:12px;font-weight:500}
   .grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:12px;text-align:left}
-  .grid-card.clickable{width:100%;font-family:inherit;color:inherit;cursor:pointer;transition:.15s}
-  .grid-card.clickable:hover{background:rgba(20,50,35,.9);border-color:#34d399;transform:translateY(-2px)}
+  .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:12px;text-align:left;text-decoration:none;color:inherit;transition:.15s}
+  .grid-card:hover{background:rgba(20,50,35,.9);border-color:#34d399;transform:translateY(-2px)}
   .grid-card span{font-size:16px;display:block;margin-bottom:4px}
-  .grid-card h3{font-size:12px;font-weight:600;color:#e5e7eb}
-  .ledger-drawer{display:none;width:100%;flex-direction:column;gap:8px;margin-bottom:14px;padding:12px;border-radius:14px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.22)}
-  .ledger-drawer.open{display:flex}
-  .ledger-link{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:11px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.2);color:#ecfdf5;text-decoration:none;font-size:12px;font-weight:600;transition:.15s}
-  .ledger-link:hover{border-color:#34d399;background:rgba(24,66,44,.9)}
+  .grid-card h3{font-size:12px;font-weight:600;color:#e5e7eb;line-height:1.35}
   .disclaimer{width:100%;font-size:11px;line-height:1.55;color:#d1fae5;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:14px;text-align:left}
   .disclaimer strong{color:#34d399}
 </style>
@@ -89,13 +84,8 @@
     </div>
 
     <div class="grid">
-      <button type="button" onclick="toggleLedger()" class="grid-card clickable"><span>🔍</span><h3>Forward-Testing Ledger</h3></button>
-      <div class="grid-card"><span>🛡️</span><h3>100% User Control</h3></div>
-    </div>
-
-    <div id="ledgerLinks" class="ledger-drawer">
-      <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="ledger-link"><span>📊 Forward Testing - BOT Performance</span><span>↗</span></a>
-      <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" class="ledger-link"><span>📈 Forward Testing - Results</span><span>↗</span></a>
+      <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>📊</span><h3>Forward Testing - BOT Performance</h3></a>
+      <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" class="grid-card"><span>📈</span><h3>Forward Testing - Results</h3></a>
     </div>
   </div>
 
@@ -196,10 +186,6 @@
   function showNotice(id){
     const el=document.getElementById(id);
     el.style.display=el.style.display==='block'?'none':'block';
-  }
-  function toggleLedger(){
-    const el=document.getElementById('ledgerLinks');
-    el.classList.toggle('open');
   }
 </script>
 </body>
