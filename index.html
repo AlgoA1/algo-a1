@@ -67,6 +67,7 @@
   .sheet-table th{position:sticky;top:0;background:#102b1e;color:#34d399;font-weight:700;padding:10px 10px;border-bottom:1px solid rgba(52,211,153,.28);white-space:nowrap;text-align:center}
   .sheet-table td{padding:9px 10px;border-bottom:1px solid rgba(52,211,153,.1);white-space:nowrap;text-align:center}
   .sheet-table tr:hover td{background:rgba(52,211,153,.05)}
+  .sheet-table tr.summary-row td{background:rgba(52,211,153,.16);color:#a7f3d0;font-weight:800;border-top:1px solid rgba(52,211,153,.4);border-bottom:1px solid rgba(52,211,153,.4)}
   .sheet-table tr.month-row td{background:rgba(52,211,153,.12);color:#fff;font-weight:800;text-align:left;letter-spacing:.03em}
   .profit-pos{color:#34d399;font-weight:700}
   .profit-neg{color:#f87171;font-weight:700}
@@ -244,7 +245,6 @@
     el.style.display=el.style.display==='block'?'none':'block';
   }
 
-  // CSV parser that respects quoted fields (such as "1,250.00")
   function parseCSV(csvText) {
     const rows = [];
     let row = [];
@@ -282,6 +282,20 @@
     return rows;
   }
 
+  function formatRowCells(row, colCount) {
+    return Array.from({ length: colCount }, (_, idx) => {
+      const val = row[idx] || "";
+      let cls = "";
+      if (idx === 9 || idx === 13) {
+        const numeric = parseFloat(val.replace(/[^0-9.-]+/g, ""));
+        if (!isNaN(numeric)) {
+          cls = numeric < 0 ? "profit-neg" : "profit-pos";
+        }
+      }
+      return `<td class="${cls}">${val}</td>`;
+    }).join("");
+  }
+
   const openSheetBtn = document.getElementById("openSheetModalBtn");
   const closeSheetBtn = document.getElementById("closeSheetModalBtn");
   const sheetModal = document.getElementById("sheetModal");
@@ -305,31 +319,35 @@
         return;
       }
 
-      const headers = rows[0];
+      let headerIndex = rows.findIndex(r =>
+        r.some(c => /^date$/i.test(c)) && r.some(c => /symbol/i.test(c))
+      );
+      if (headerIndex === -1) headerIndex = 0;
+
+      const headers = rows[headerIndex];
+      const colCount = headers.length;
+      const summaryRows = rows.slice(0, headerIndex).filter(r => r.some(cell => cell !== ""));
+      const bodyRows = rows.slice(headerIndex + 1).filter(r => r.some(cell => cell !== ""));
+
       const thead = sheetTable.querySelector("thead");
       const tbody = sheetTable.querySelector("tbody");
 
-      thead.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+      const summaryHtml = summaryRows.map(r => {
+        const nonEmpty = r.filter(c => c !== "");
+        if (nonEmpty.length === 1 && !r[0]) {
+          return `<tr class="summary-row"><td colspan="${colCount}">${nonEmpty[0]}</td></tr>`;
+        }
+        return `<tr class="summary-row">${formatRowCells(r, colCount)}</tr>`;
+      }).join("");
 
-      const dataRows = rows.slice(1).filter(r => r.some(cell => cell !== ""));
-      tbody.innerHTML = dataRows.map(r => {
+      thead.innerHTML = `${summaryHtml}<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+
+      tbody.innerHTML = bodyRows.map(r => {
         const isMonthHeader = r[0] !== "" && r.slice(1).every(c => !c || c === "");
         if (isMonthHeader) {
-          return `<tr class="month-row"><td colspan="${headers.length}">${r[0]}</td></tr>`;
+          return `<tr class="month-row"><td colspan="${colCount}">${r[0]}</td></tr>`;
         }
-
-        return `<tr>${headers.map((_, idx) => {
-          const val = r[idx] || "";
-          let cls = "";
-          // Highlight Net Profit ($) & Cumulative Profit ($) columns
-          if (idx === 9 || idx === 13) {
-            const numeric = parseFloat(val.replace(/[^0-9.-]+/g, ""));
-            if (!isNaN(numeric)) {
-              cls = numeric < 0 ? "profit-neg" : "profit-pos";
-            }
-          }
-          return `<td class="${cls}">${val}</td>`;
-        }).join("")}</tr>`;
+        return `<tr>${formatRowCells(r, colCount)}</tr>`;
       }).join("");
 
       sheetStatus.style.display = "none";
