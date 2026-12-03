@@ -59,8 +59,6 @@
   .sheet-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);padding:3px 9px;border-radius:999px;margin-bottom:5px}
   .sheet-header h2{font-size:18px;font-weight:800;color:#fff}
   .sheet-actions{display:flex;align-items:center;gap:8px}
-  .sheet-ext-link{font-size:12px;font-weight:600;color:#a7f3d0;text-decoration:none;padding:7px 11px;border-radius:8px;border:1px solid rgba(52,211,153,.25);background:rgba(16,48,32,.65)}
-  .sheet-ext-link:hover{border-color:#34d399;color:#fff}
   .sheet-close{width:34px;height:34px;border-radius:9px;border:1px solid rgba(52,211,153,.25);background:rgba(16,48,32,.75);color:#d1fae5;font-size:20px;line-height:1;cursor:pointer}
   .sheet-close:hover{border-color:#34d399;color:#fff}
   .sheet-body{padding:16px 20px 20px;overflow:auto;flex:1}
@@ -219,7 +217,6 @@
         <h2 id="sheetModalTitle">Forward Testing - BOT Results</h2>
       </div>
       <div class="sheet-actions">
-        <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" class="sheet-ext-link">Open Sheet ↗</a>
         <button type="button" id="closeSheetModalBtn" class="sheet-close" aria-label="Close modal">&times;</button>
       </div>
     </div>
@@ -234,9 +231,7 @@
 </div>
 
 <script>
-  // Replace with your published Google Sheet CSV URL:
-  // Google Sheets -> File -> Share -> Publish to web -> Select Sheet -> Comma-separated values (.csv) -> Publish
-  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/export?format=csv";
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pub?gid=569539604&single=true&output=csv";
 
   function switchTab(tab,btn){
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
@@ -341,7 +336,7 @@
       sheetTable.style.display = "table";
       isSheetLoaded = true;
     } catch (error) {
-      sheetStatus.innerHTML = `Unable to load sheet data automatically. Make sure the sheet is published to the web or shared as view-only, or <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">open it directly in Google Sheets</a>.`;
+      sheetStatus.textContent = "Unable to load sheet data automatically. Please try again later.";
     }
   }
 
