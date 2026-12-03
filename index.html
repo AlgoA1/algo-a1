@@ -19,7 +19,7 @@
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   .avatar-ring{width:104px;height:104px;border-radius:50%;padding:5px;border:2px solid #22c55e;box-shadow:0 0 26px rgba(34,197,94,.25);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
   .avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#07140e;display:flex;align-items:center;justify-content:center}
-  .avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-inner svg{width:100%;height:100%;display:block}
   .category-tag{padding:5px 14px;border-radius:999px;background:rgba(16,48,32,.7);border:1px solid rgba(52,211,153,.22);color:#a7f3d0;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
   h1{font-size:24px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:4px}
   .subtitle{font-size:12.5px;color:#9ca3af;margin-bottom:14px}
@@ -89,7 +89,37 @@
   </div>
 
   <div id="tab-home" class="tab-panel active">
-    <div class="avatar-ring"><div class="avatar-inner"><img src="logo.jpg" alt="Algo A1 Logo" /></div></div>
+    <div class="avatar-ring"><div class="avatar-inner">
+      <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
+        <defs>
+          <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a5f3fc"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="candleGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#ecfeff"/>
+          </linearGradient>
+        </defs>
+        <circle cx="128" cy="128" r="122" fill="#181d20" stroke="#45f3ff" stroke-width="5"/>
+        <g stroke="url(#candleGrad)" fill="url(#candleGrad)" stroke-width="2">
+          <line x1="92" y1="48" x2="92" y2="96"/><rect x="87" y="58" width="10" height="24" rx="1" fill="#181d20"/>
+          <line x1="110" y1="36" x2="110" y2="76"/><rect x="105" y="45" width="10" height="20" rx="1"/>
+          <line x1="128" y1="18" x2="128" y2="62"/><rect x="122" y="27" width="12" height="24" rx="1"/>
+          <line x1="146" y1="32" x2="146" y2="74"/><rect x="141" y="41" width="10" height="22" rx="1" fill="#181d20"/>
+          <line x1="164" y1="50" x2="164" y2="96"/><rect x="158" y="60" width="12" height="24" rx="1"/>
+        </g>
+        <path d="M128 70 L70 176 L94 176 L108 150 L148 150 L162 176 L186 176 Z" fill="none" stroke="url(#cyanGrad)" stroke-width="7" stroke-linejoin="round"/>
+        <polygon points="128,104 108,140 148,140" fill="none" stroke="url(#cyanGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+        <polyline points="113,129 121,129 125,119 129,137 133,124 137,129 143,129" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="128" cy="70" r="8" fill="#ffffff"/>
+        <circle cx="70" cy="176" r="8" fill="#ffffff"/>
+        <circle cx="186" cy="176" r="8" fill="#67e8f9"/>
+        <circle cx="62" cy="116" r="5" fill="none" stroke="#67e8f9" stroke-width="3"/><line x1="67" y1="116" x2="88" y2="128" stroke="#67e8f9" stroke-width="3"/>
+        <circle cx="194" cy="116" r="5" fill="none" stroke="#67e8f9" stroke-width="3"/><line x1="189" y1="116" x2="168" y2="128" stroke="#67e8f9" stroke-width="3"/>
+        <text x="128" y="212" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="27" letter-spacing="2">ALGO_A1</text>
+      </svg>
+    </div></div>
     <div class="category-tag">AUTOMATED TRADING BOT</div>
     <h1>ALGO A1</h1>
     <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
@@ -100,12 +130,12 @@
     </div>
 
     <div class="links-stack">
-      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">JOIN TELEGRAM CHANNEL</a>
+      <a href="https://t.me/Algo_A1_Group" target="_blank" rel="noopener" class="btn btn-primary">JOIN TELEGRAM CHANNEL</a>
     </div>
 
     <div class="grid">
-      <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Verify Bot Performance</h3></a>
-      <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
+      <a href="https://www.myfxbook.com/portfolio/algo-a1/11919449" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Verify Bot Performance</h3></a>
+      <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pubhtml?gid=569539604&single=true" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
     </div>
 
     <div class="links-stack">
@@ -177,7 +207,7 @@
         <li><span class="icon">🧭</span><span><strong>Manual vs. Automatic Mode:</strong> We strongly advise Indian users to use the Pine Script indicator for manual trading only. Automated mode is intended strictly for users outside India. If you choose to use automated features regardless, you do so entirely at your own risk—we are not responsible for your trading decisions or any associated risks.</span></li>
         <li><span class="icon">⚖️</span><span><strong>Educational Purpose &amp; Compliance:</strong> The coded software is for educational purposes only. Using it for personal trading is your own decision; we are not responsible for FEMA or any legal act violation in India.</span></li>
         <li><span class="icon">⚠️</span><span><strong>Risk &amp; Liability:</strong> Previous stats don't guarantee future results. You are solely responsible for your decisions, your profits or losses, and any technical or broker execution risks.</span></li>
-        <li><span class="icon">🛡️</span><span><strong>Service Boundaries:</strong> No signal selling, no account handling, and no guaranteed returns promised. We are also not SEBI-registered, and we do not promote forex trading or forex brokers in India. Please consult your legal or financial advisor before using your services.</span></li>
+        <li><span class="icon">🛡️</span><span><strong>Service Boundaries:</strong> No signal selling, no account handling, and no guaranteed returns promised. We are also not SEBI-registered, and we do not promote forex trading or forex brokers in India. Please consult your legal or financial advisor before using our services.</span></li>
       </ul>
     </div>
   </div>
