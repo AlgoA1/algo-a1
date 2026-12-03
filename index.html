@@ -50,6 +50,28 @@
   .grid-card h3,#tab-home .grid-card h3{width:100%;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#e5e7eb;line-height:1.35}
   .disclaimer{width:100%;font-size:11px;line-height:1.55;color:#d1fae5;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:14px;text-align:left}
   .disclaimer strong{color:#34d399}
+
+  /* View-Only Sheet Modal Styles */
+  .sheet-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(3,9,6,.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;text-align:left}
+  .sheet-modal.open{display:flex}
+  .sheet-card{width:100%;max-width:1120px;max-height:86vh;background:linear-gradient(180deg,#0c2218 0%,#07140e 100%);border:1px solid rgba(52,211,153,.3);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.75)}
+  .sheet-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(52,211,153,.18);background:rgba(10,29,20,.8)}
+  .sheet-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28);padding:3px 9px;border-radius:999px;margin-bottom:5px}
+  .sheet-header h2{font-size:18px;font-weight:800;color:#fff}
+  .sheet-actions{display:flex;align-items:center;gap:8px}
+  .sheet-ext-link{font-size:12px;font-weight:600;color:#a7f3d0;text-decoration:none;padding:7px 11px;border-radius:8px;border:1px solid rgba(52,211,153,.25);background:rgba(16,48,32,.65)}
+  .sheet-ext-link:hover{border-color:#34d399;color:#fff}
+  .sheet-close{width:34px;height:34px;border-radius:9px;border:1px solid rgba(52,211,153,.25);background:rgba(16,48,32,.75);color:#d1fae5;font-size:20px;line-height:1;cursor:pointer}
+  .sheet-close:hover{border-color:#34d399;color:#fff}
+  .sheet-body{padding:16px 20px 20px;overflow:auto;flex:1}
+  .sheet-status{text-align:center;padding:36px 16px;font-size:13px;color:#9ca3af}
+  .sheet-table{width:100%;border-collapse:collapse;font-size:12.5px;color:#ecfdf5}
+  .sheet-table th{position:sticky;top:0;background:#102b1e;color:#34d399;font-weight:700;padding:10px 10px;border-bottom:1px solid rgba(52,211,153,.28);white-space:nowrap;text-align:center}
+  .sheet-table td{padding:9px 10px;border-bottom:1px solid rgba(52,211,153,.1);white-space:nowrap;text-align:center}
+  .sheet-table tr:hover td{background:rgba(52,211,153,.05)}
+  .sheet-table tr.month-row td{background:rgba(52,211,153,.12);color:#fff;font-weight:800;text-align:left;letter-spacing:.03em}
+  .profit-pos{color:#34d399;font-weight:700}
+  .profit-neg{color:#f87171;font-weight:700}
 </style>
 </head>
 <body>
@@ -83,7 +105,7 @@
 
     <div class="grid">
       <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Forward Testing - BOT Performance (Myfxbook)</h3></a>
-      <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" class="grid-card"><span>🛡️</span><h3>Forward Testing - BOT Results (Google Sheet)</h3></a>
+      <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Forward Testing - BOT Results (Google Sheet)</h3></a>
     </div>
 
     <div class="links-stack">
@@ -188,7 +210,34 @@
   </div>
 </div>
 
+<!-- View-Only Google Sheet Results Modal -->
+<div id="sheetModal" class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+  <div class="sheet-card">
+    <div class="sheet-header">
+      <div>
+        <span class="sheet-badge">View Only • Live Google Sheet</span>
+        <h2 id="sheetModalTitle">Forward Testing - BOT Results</h2>
+      </div>
+      <div class="sheet-actions">
+        <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" class="sheet-ext-link">Open Sheet ↗</a>
+        <button type="button" id="closeSheetModalBtn" class="sheet-close" aria-label="Close modal">&times;</button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div id="sheetStatus" class="sheet-status">Loading forward-testing results...</div>
+      <table id="sheetTable" class="sheet-table" style="display:none">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <script>
+  // Replace with your published Google Sheet CSV URL:
+  // Google Sheets -> File -> Share -> Publish to web -> Select Sheet -> Comma-separated values (.csv) -> Publish
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/export?format=csv";
+
   function switchTab(tab,btn){
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -199,6 +248,126 @@
     const el=document.getElementById(id);
     el.style.display=el.style.display==='block'?'none':'block';
   }
+
+  // CSV parser that respects quoted fields (such as "1,250.00")
+  function parseCSV(csvText) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < csvText.length; i++) {
+      const char = csvText[i];
+      const nextChar = csvText[i + 1];
+
+      if (char === '"') {
+        if (inQuotes && nextChar === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (char === ',' && !inQuotes) {
+        row.push(cell.trim());
+        cell = "";
+      } else if ((char === '\n' || char === '\r') && !inQuotes) {
+        if (char === '\r' && nextChar === '\n') i++;
+        row.push(cell.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += char;
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+    }
+    return rows;
+  }
+
+  const openSheetBtn = document.getElementById("openSheetModalBtn");
+  const closeSheetBtn = document.getElementById("closeSheetModalBtn");
+  const sheetModal = document.getElementById("sheetModal");
+  const sheetStatus = document.getElementById("sheetStatus");
+  const sheetTable = document.getElementById("sheetTable");
+  let isSheetLoaded = false;
+
+  async function renderSheetTable() {
+    sheetStatus.style.display = "block";
+    sheetStatus.textContent = "Loading forward-testing results...";
+    sheetTable.style.display = "none";
+
+    try {
+      const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Network response was not ok");
+      const csvText = await response.text();
+      const rows = parseCSV(csvText);
+
+      if (!rows.length) {
+        sheetStatus.textContent = "No data found in the spreadsheet.";
+        return;
+      }
+
+      const headers = rows[0];
+      const thead = sheetTable.querySelector("thead");
+      const tbody = sheetTable.querySelector("tbody");
+
+      thead.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+
+      const dataRows = rows.slice(1).filter(r => r.some(cell => cell !== ""));
+      tbody.innerHTML = dataRows.map(r => {
+        const isMonthHeader = r[0] !== "" && r.slice(1).every(c => !c || c === "");
+        if (isMonthHeader) {
+          return `<tr class="month-row"><td colspan="${headers.length}">${r[0]}</td></tr>`;
+        }
+
+        return `<tr>${headers.map((_, idx) => {
+          const val = r[idx] || "";
+          let cls = "";
+          // Highlight Net Profit ($) & Cumulative Profit ($) columns
+          if (idx === 9 || idx === 13) {
+            const numeric = parseFloat(val.replace(/[^0-9.-]+/g, ""));
+            if (!isNaN(numeric)) {
+              cls = numeric < 0 ? "profit-neg" : "profit-pos";
+            }
+          }
+          return `<td class="${cls}">${val}</td>`;
+        }).join("")}</tr>`;
+      }).join("");
+
+      sheetStatus.style.display = "none";
+      sheetTable.style.display = "table";
+      isSheetLoaded = true;
+    } catch (error) {
+      sheetStatus.innerHTML = `Unable to load sheet data automatically. Make sure the sheet is published to the web or shared as view-only, or <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?usp=sharing" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">open it directly in Google Sheets</a>.`;
+    }
+  }
+
+  openSheetBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    sheetModal.classList.add("open");
+    if (!isSheetLoaded) {
+      renderSheetTable();
+    }
+  });
+
+  closeSheetBtn.addEventListener("click", () => {
+    sheetModal.classList.remove("open");
+  });
+
+  sheetModal.addEventListener("click", (e) => {
+    if (e.target === sheetModal) {
+      sheetModal.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheetModal.classList.contains("open")) {
+      sheetModal.classList.remove("open");
+    }
+  });
 </script>
 </body>
 </html>
