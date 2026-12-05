@@ -345,6 +345,8 @@
       <div class="info-card left">
         <h3>Why We Built Algo A1</h3>
         <p>Most retail traders struggle not from a lack of ideas, but from inconsistent execution. Algo A1 was created to turn structured trading rules into reliable, repeatable automation for global traders.</p>
+        <p>Manual decisions often get pulled off track by hesitation, fear, greed, or revenge trading during fast market swings—leading to missed entries, early exits, and over-trading. By letting predefined rules handle execution consistently, traders can test and evaluate a clear process without second-guessing every setup.</p>
+        <p>We also saw too many tools built around hype, black-box promises, or third-party account access. That is why we built Algo A1 as pure, standalone software—giving users clear indicators and automated bots with transparent forward-testing records, user-defined risk limits, and full control over their own accounts.</p>
       </div>
     </div>
     <div class="desktop-grid-2">
@@ -384,7 +386,7 @@
           <p>Reach out through our official channels below. Beware of fake impersonator accounts—we never DM first asking for money.</p>
         </div>
         <div class="links-stack">
-          <a href="url?id=4" target="_blank" rel="noopener" class="btn btn-primary">📥 MESSAGE</a>
+          <a href="https://t.me/Algo_A1_Group" target="_blank" rel="noopener" class="btn btn-primary">📥 MESSAGE</a>
         </div>
       </div>
 
@@ -394,9 +396,9 @@
           <p class="subtitle">Social &amp; Community Channels</p>
         </div>
         <div class="links-stack social-row-desktop" style="margin-bottom:0;">
-          <a href="url?id=5" target="_blank" rel="noopener" class="btn btn-secondary">▶️ YOUTUBE</a>
-          <a href="url?id=6" target="_blank" rel="noopener" class="btn btn-secondary">📸 INSTAGRAM</a>
-          <a href="url?id=7" target="_blank" rel="noopener" class="btn btn-secondary">💬 WHATSAPP</a>
+          <a href="https://www.youtube.com/@algo_a1_youtube" target="_blank" rel="noopener" class="btn btn-secondary">▶️ YOUTUBE</a>
+          <a href="https://www.instagram.com/algo_a1?dmpr=NWNldzhpb2c1eXgx" target="_blank" rel="noopener" class="btn btn-secondary">📸 INSTAGRAM</a>
+          <a href="https://whatsapp.com/channel/0029VbDeq1pH5JM85vGMQJ27" target="_blank" rel="noopener" class="btn btn-secondary">💬 WHATSAPP</a>
         </div>
       </div>
     </div>
@@ -460,125 +462,4 @@
         } else {
           inQuotes = !inQuotes;
         }
-      } else if (char === ',' && !inQuotes) {
-        row.push(cell.trim());
-        cell = "";
-      } else if ((char === '\n' || char === '\r') && !inQuotes) {
-        if (char === '\r' && nextChar === '\n') i++;
-        row.push(cell.trim());
-        if (row.some(v => v !== "")) rows.push(row);
-        row = [];
-        cell = "";
-      } else {
-        cell += char;
-      }
-    }
-    if (cell.length > 0 || row.length > 0) {
-      row.push(cell.trim());
-      if (row.some(v => v !== "")) rows.push(row);
-    }
-    return rows;
-  }
-
-  function formatRowCells(row, colCount) {
-    return Array.from({ length: colCount }, (_, idx) => {
-      const val = row[idx] || "";
-      let cls = "";
-      if (idx === 9 || idx === 13) {
-        const numeric = parseFloat(val.replace(/[^0-9.-]+/g, ""));
-        if (!isNaN(numeric)) {
-          cls = numeric < 0 ? "profit-neg" : "profit-pos";
-        }
-      }
-      return `<td class="${cls}">${val}</td>`;
-    }).join("");
-  }
-
-  const openSheetBtn = document.getElementById("openSheetModalBtn");
-  const closeSheetBtn = document.getElementById("closeSheetModalBtn");
-  const sheetModal = document.getElementById("sheetModal");
-  const sheetStatus = document.getElementById("sheetStatus");
-  const sheetTable = document.getElementById("sheetTable");
-  let isSheetLoaded = false;
-
-  async function renderSheetTable() {
-    sheetStatus.style.display = "block";
-    sheetStatus.textContent = "Loading forward-testing results...";
-    sheetTable.style.display = "none";
-
-    try {
-      const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-      if (!response.ok) throw new Error("Network response was not ok");
-      const csvText = await response.text();
-      const rows = parseCSV(csvText);
-
-      if (!rows.length) {
-        sheetStatus.textContent = "No data found in the spreadsheet.";
-        return;
-      }
-
-      let headerIndex = rows.findIndex(r =>
-        r.some(c => /^date$/i.test(c)) && r.some(c => /symbol/i.test(c))
-      );
-      if (headerIndex === -1) headerIndex = 0;
-
-      const headers = rows[headerIndex];
-      const colCount = headers.length;
-      const summaryRows = rows.slice(0, headerIndex).filter(r => r.some(cell => cell !== ""));
-      const bodyRows = rows.slice(headerIndex + 1).filter(r => r.some(cell => cell !== ""));
-
-      const thead = sheetTable.querySelector("thead");
-      const tbody = sheetTable.querySelector("tbody");
-
-      const summaryHtml = summaryRows.map(r => {
-        const nonEmpty = r.filter(c => c !== "");
-        if (nonEmpty.length === 1 && !r[0]) {
-          return `<tr class="summary-row"><td colspan="${colCount}">${nonEmpty[0]}</td></tr>`;
-        }
-        return `<tr class="summary-row">${formatRowCells(r, colCount)}</tr>`;
-      }).join("");
-
-      thead.innerHTML = `${summaryHtml}<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
-
-      tbody.innerHTML = bodyRows.map(r => {
-        const isMonthHeader = r[0] !== "" && r.slice(1).every(c => !c || c === "");
-        if (isMonthHeader) {
-          return `<tr class="month-row"><td colspan="${colCount}">${r[0]}</td></tr>`;
-        }
-        return `<tr>${formatRowCells(r, colCount)}</tr>`;
-      }).join("");
-
-      sheetStatus.style.display = "none";
-      sheetTable.style.display = "table";
-      isSheetLoaded = true;
-    } catch (error) {
-      sheetStatus.textContent = "Unable to load sheet data automatically. Please try again later.";
-    }
-  }
-
-  openSheetBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    sheetModal.classList.add("open");
-    if (!isSheetLoaded) {
-      renderSheetTable();
-    }
-  });
-
-  closeSheetBtn.addEventListener("click", () => {
-    sheetModal.classList.remove("open");
-  });
-
-  sheetModal.addEventListener("click", (e) => {
-    if (e.target === sheetModal) {
-      sheetModal.classList.remove("open");
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && sheetModal.classList.contains("open")) {
-      sheetModal.classList.remove("open");
-    }
-  });
-</script>
-</body>
-</html>
+      } else if (char === ',' && !in
