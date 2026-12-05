@@ -8,6 +8,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 32px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
   .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
   .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
@@ -17,6 +18,7 @@
   .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;animation:fadeIn .25s ease}
   .tab-panel.active{display:flex}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .hero-brand,.hero-actions,.desktop-grid-2{width:100%;display:flex;flex-direction:column;align-items:center}
   .avatar-ring{width:104px;height:104px;border-radius:50%;padding:2px;background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);box-shadow:0 0 26px rgba(52,211,153,.28);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
   .avatar-inner{width:100%;height:100%;border-radius:50%;padding:4px;overflow:hidden;background:#07140e;display:flex;align-items:center;justify-content:center}
   .avatar-inner svg{width:100%;height:100%;display:block}
@@ -52,6 +54,128 @@
   .disclaimer{width:100%;font-size:11px;line-height:1.55;color:#d1fae5;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:14px;text-align:left}
   .disclaimer strong{color:#34d399}
 
+  /* ==================== DESKTOP ADAPTIVE VIEW (>= 768px) ==================== */
+  @media (min-width: 768px) {
+    body {
+      padding: 28px 32px 48px;
+    }
+    .container {
+      max-width: 980px;
+    }
+    /* Top Navbar */
+    .header-wrap {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 33, 23, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .top-bar {
+      width: auto;
+      margin-bottom: 0;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+    .nav-tabs {
+      width: auto;
+      min-width: 400px;
+      margin-bottom: 0;
+      background: rgba(7, 20, 14, 0.75);
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+
+    /* Home Desktop Split Hero */
+    #tab-home.active {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(13, 33, 23, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: 24px;
+      padding: 36px 36px;
+      margin-bottom: 20px;
+    }
+    .hero-brand {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .hero-brand .avatar-ring {
+      width: 124px;
+      height: 124px;
+      margin-bottom: 16px;
+    }
+    .hero-brand h1 {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+    .hero-brand .subtitle {
+      font-size: 14.5px;
+      margin-bottom: 0;
+    }
+    .hero-actions {
+      align-items: stretch;
+    }
+    .hero-actions .info-card {
+      text-align: left;
+      padding: 20px;
+    }
+    .hero-actions .info-card h2 {
+      font-size: 20px;
+    }
+    .hero-actions .info-card p {
+      font-size: 13.5px;
+    }
+    .hero-actions .links-stack:last-child {
+      margin-bottom: 0;
+    }
+    #tab-home .grid-card {
+      padding: 18px 14px;
+    }
+
+    /* Desktop 2-Column Grids for Product, About & Contact */
+    .desktop-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .desktop-grid-2 > .info-card {
+      margin-bottom: 0;
+      height: 100%;
+    }
+    .desktop-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .desktop-col > .info-card,
+    .desktop-col > .links-stack {
+      margin-bottom: 0;
+    }
+    .social-row-desktop {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .disclaimer {
+      font-size: 12px;
+      padding: 18px 22px;
+      border-radius: 16px;
+    }
+  }
+
   /* View-Only Sheet Modal Styles */
   .sheet-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(3,9,6,.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;text-align:left}
   .sheet-modal.open{display:flex}
@@ -76,67 +200,73 @@
 </head>
 <body>
 <div class="container">
-  <div class="top-bar">
-    <span>ALGO A1</span>
-    <div class="status-pill"><span class="status-dot"></span><span>OFFICIAL</span></div>
-  </div>
+  <div class="header-wrap">
+    <div class="top-bar">
+      <span>ALGO A1</span>
+      <div class="status-pill"><span class="status-dot"></span><span>OFFICIAL</span></div>
+    </div>
 
-  <div class="nav-tabs">
-    <button type="button" class="tab-btn active" onclick="switchTab('home',this)">Home</button>
-    <button type="button" class="tab-btn" onclick="switchTab('product',this)">Product</button>
-    <button type="button" class="tab-btn" onclick="switchTab('about',this)">About</button>
-    <button type="button" class="tab-btn" onclick="switchTab('contact',this)">Contact</button>
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('home',this)">Home</button>
+      <button type="button" class="tab-btn" onclick="switchTab('product',this)">Product</button>
+      <button type="button" class="tab-btn" onclick="switchTab('about',this)">About</button>
+      <button type="button" class="tab-btn" onclick="switchTab('contact',this)">Contact</button>
+    </div>
   </div>
 
   <div id="tab-home" class="tab-panel active">
-    <div class="avatar-ring"><div class="avatar-inner">
-      <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
-        <defs>
-          <linearGradient id="mintBtnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#a7f3d0"/>
-            <stop offset="100%" stop-color="#34d399"/>
-          </linearGradient>
-        </defs>
-        <circle cx="128" cy="128" r="122" fill="#07140e" stroke="url(#mintBtnGrad)" stroke-width="5"/>
-        <g stroke="url(#mintBtnGrad)" fill="url(#mintBtnGrad)" stroke-width="2">
-          <line x1="92" y1="48" x2="92" y2="96"/><rect x="87" y="58" width="10" height="24" rx="1" fill="#07140e"/>
-          <line x1="110" y1="36" x2="110" y2="76"/><rect x="105" y="45" width="10" height="20" rx="1"/>
-          <line x1="128" y1="18" x2="128" y2="62"/><rect x="122" y="27" width="12" height="24" rx="1"/>
-          <line x1="146" y1="32" x2="146" y2="74"/><rect x="141" y="41" width="10" height="22" rx="1" fill="#07140e"/>
-          <line x1="164" y1="50" x2="164" y2="96"/><rect x="158" y="60" width="12" height="24" rx="1"/>
-        </g>
-        <path d="M128 70 L70 176 L94 176 L108 150 L148 150 L162 176 L186 176 Z" fill="none" stroke="url(#mintBtnGrad)" stroke-width="7" stroke-linejoin="round"/>
-        <polygon points="128,104 108,140 148,140" fill="none" stroke="url(#mintBtnGrad)" stroke-width="4.5" stroke-linejoin="round"/>
-        <polyline points="113,129 121,129 125,119 129,137 133,124 137,129 143,129" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="128" cy="70" r="8" fill="#a7f3d0"/>
-        <circle cx="70" cy="176" r="8" fill="#a7f3d0"/>
-        <circle cx="186" cy="176" r="8" fill="#34d399"/>
-        <circle cx="62" cy="116" r="5" fill="none" stroke="#a7f3d0" stroke-width="3"/><line x1="67" y1="116" x2="88" y2="128" stroke="#a7f3d0" stroke-width="3"/>
-        <circle cx="194" cy="116" r="5" fill="none" stroke="#34d399" stroke-width="3"/><line x1="189" y1="116" x2="168" y2="128" stroke="#34d399" stroke-width="3"/>
-        <text x="128" y="212" text-anchor="middle" fill="#ecfdf5" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="27" letter-spacing="2">ALGO_A1</text>
-      </svg>
-    </div></div>
-    <div class="category-tag">AUTOMATED TRADING BOT</div>
-    <h1>ALGO A1</h1>
-    <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
-
-    <div class="info-card">
-      <h2>Rule-based automation.<span>No Fear &bull; No Greed &bull; No Over Trades</span></h2>
-      <p>Track our live forward-testing ledger on Telegram, watch system walkthroughs on YouTube, or join early testing access.</p>
+    <div class="hero-brand">
+      <div class="avatar-ring"><div class="avatar-inner">
+        <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
+          <defs>
+            <linearGradient id="mintBtnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <circle cx="128" cy="128" r="122" fill="#07140e" stroke="url(#mintBtnGrad)" stroke-width="5"/>
+          <g stroke="url(#mintBtnGrad)" fill="url(#mintBtnGrad)" stroke-width="2">
+            <line x1="92" y1="48" x2="92" y2="96"/><rect x="87" y="58" width="10" height="24" rx="1" fill="#07140e"/>
+            <line x1="110" y1="36" x2="110" y2="76"/><rect x="105" y="45" width="10" height="20" rx="1"/>
+            <line x1="128" y1="18" x2="128" y2="62"/><rect x="122" y="27" width="12" height="24" rx="1"/>
+            <line x1="146" y1="32" x2="146" y2="74"/><rect x="141" y="41" width="10" height="22" rx="1" fill="#07140e"/>
+            <line x1="164" y1="50" x2="164" y2="96"/><rect x="158" y="60" width="12" height="24" rx="1"/>
+          </g>
+          <path d="M128 70 L70 176 L94 176 L108 150 L148 150 L162 176 L186 176 Z" fill="none" stroke="url(#mintBtnGrad)" stroke-width="7" stroke-linejoin="round"/>
+          <polygon points="128,104 108,140 148,140" fill="none" stroke="url(#mintBtnGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+          <polyline points="113,129 121,129 125,119 129,137 133,124 137,129 143,129" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="128" cy="70" r="8" fill="#a7f3d0"/>
+          <circle cx="70" cy="176" r="8" fill="#a7f3d0"/>
+          <circle cx="186" cy="176" r="8" fill="#34d399"/>
+          <circle cx="62" cy="116" r="5" fill="none" stroke="#a7f3d0" stroke-width="3"/><line x1="67" y1="116" x2="88" y2="128" stroke="#a7f3d0" stroke-width="3"/>
+          <circle cx="194" cy="116" r="5" fill="none" stroke="#34d399" stroke-width="3"/><line x1="189" y1="116" x2="168" y2="128" stroke="#34d399" stroke-width="3"/>
+          <text x="128" y="212" text-anchor="middle" fill="#ecfdf5" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="27" letter-spacing="2">ALGO_A1</text>
+        </svg>
+      </div></div>
+      <div class="category-tag">AUTOMATED TRADING BOT</div>
+      <h1>ALGO A1</h1>
+      <p class="subtitle">No Signal Selling &bull; No Account Handling</p>
     </div>
 
-    <div class="links-stack">
-      <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">JOIN TELEGRAM CHANNEL</a>
-    </div>
+    <div class="hero-actions">
+      <div class="info-card">
+        <h2>Rule-based automation.<span>No Fear &bull; No Greed &bull; No Over Trades</span></h2>
+        <p>Track our live forward-testing ledger on Telegram, watch system walkthroughs on YouTube, or join early testing access.</p>
+      </div>
 
-    <div class="grid">
-      <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Verify Bot Performance</h3></a>
-      <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pubhtml?gid=569539604&single=true" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
-    </div>
+      <div class="links-stack">
+        <a href="https://t.me/Algo_A1" target="_blank" rel="noopener" class="btn btn-primary">JOIN TELEGRAM CHANNEL</a>
+      </div>
 
-    <div class="links-stack">
-      <button type="button" onclick="showNotice('buyHome')" class="btn btn-primary">BUY</button>
-      <div id="buyHome" class="toast">🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.</div>
+      <div class="grid">
+        <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Verify Bot Performance</h3></a>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pubhtml?gid=569539604&single=true" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
+      </div>
+
+      <div class="links-stack">
+        <button type="button" onclick="showNotice('buyHome')" class="btn btn-primary">BUY</button>
+        <div id="buyHome" class="toast">🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.</div>
+      </div>
     </div>
   </div>
 
@@ -144,30 +274,34 @@
     <div class="category-tag">SOFTWARE OVERVIEW</div>
     <h1>ALGO A1 BOT</h1>
     <p class="subtitle">Automated Execution Software</p>
-    <div class="info-card left">
-      <h3>Pricing &amp; Offer Updates</h3>
-      <p>Current pricing details and promotional offers will be announced here as soon as public release opens.</p>
-      <ul class="feature-list">
-        <li><span class="icon">🏷️</span><span><strong>Indicator Plan:</strong> Pricing &amp; current offer — To be announced.</span></li>
-        <li><span class="icon">🏷️</span><span><strong>Bot Plan:</strong> Pricing &amp; current offer — To be announced.</span></li>
-        <li><span class="icon">🎁</span><span><strong>Early Access / Launch Offer:</strong> Watch our official Telegram channel for live offer announcements.</span></li>
-      </ul>
-    </div>
-    <div class="links-stack">
-      <button type="button" onclick="showNotice('indProd')" class="btn btn-primary"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
-      <div id="indProd" class="toast">🎁 Indicator access &amp; details launching soon! Join our Telegram channel for updates.</div>
-      <button type="button" onclick="showNotice('botProd')" class="btn btn-primary"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
-      <div id="botProd" class="toast">🎁 Public release &amp; pricing opening soon! Join our Telegram channel to get notified first.</div>
-    </div>
-    <div class="info-card left">
-      <h3>How Algo A1 Works</h3>
-      <p>Algo A1 removes manual hesitation by executing predefined technical rules automatically while keeping 100% of funds in your own account.</p>
-      <ul class="feature-list">
-        <li><span class="icon">✅</span><span><strong>Rule-Based Logic:</strong> Strict entry, exit, and risk parameters without emotional overrides.</span></li>
-        <li><span class="icon">✅</span><span><strong>Full Fund Control:</strong> Runs directly on your setup—we never ask for account access or deposits.</span></li>
-        <li><span class="icon">✅</span><span><strong>Transparent Tracking:</strong> Live forward-testing logs shared openly before public release.</span></li>
-        <li><span class="icon">✅</span><span><strong>Step-by-Step Setup:</strong> Complete installation &amp; configuration walkthroughs on YouTube.</span></li>
-      </ul>
+    <div class="desktop-grid-2">
+      <div class="desktop-col">
+        <div class="info-card left">
+          <h3>Pricing &amp; Offer Updates</h3>
+          <p>Current pricing details and promotional offers will be announced here as soon as public release opens.</p>
+          <ul class="feature-list">
+            <li><span class="icon">🏷️</span><span><strong>Indicator Plan:</strong> Pricing &amp; current offer — To be announced.</span></li>
+            <li><span class="icon">🏷️</span><span><strong>Bot Plan:</strong> Pricing &amp; current offer — To be announced.</span></li>
+            <li><span class="icon">🎁</span><span><strong>Early Access / Launch Offer:</strong> Watch our official Telegram channel for live offer announcements.</span></li>
+          </ul>
+        </div>
+        <div class="links-stack">
+          <button type="button" onclick="showNotice('indProd')" class="btn btn-primary"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
+          <div id="indProd" class="toast">🎁 Indicator access &amp; details launching soon! Join our Telegram channel for updates.</div>
+          <button type="button" onclick="showNotice('botProd')" class="btn btn-primary"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
+          <div id="botProd" class="toast">🎁 Public release &amp; pricing opening soon! Join our Telegram channel to get notified first.</div>
+        </div>
+      </div>
+      <div class="info-card left">
+        <h3>How Algo A1 Works</h3>
+        <p>Algo A1 removes manual hesitation by executing predefined technical rules automatically while keeping 100% of funds in your own account.</p>
+        <ul class="feature-list">
+          <li><span class="icon">✅</span><span><strong>Rule-Based Logic:</strong> Strict entry, exit, and risk parameters without emotional overrides.</span></li>
+          <li><span class="icon">✅</span><span><strong>Full Fund Control:</strong> Runs directly on your setup—we never ask for account access or deposits.</span></li>
+          <li><span class="icon">✅</span><span><strong>Transparent Tracking:</strong> Live forward-testing logs shared openly before public release.</span></li>
+          <li><span class="icon">✅</span><span><strong>Step-by-Step Setup:</strong> Complete installation &amp; configuration walkthroughs on YouTube.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -175,36 +309,40 @@
     <div class="category-tag">OUR MISSION</div>
     <h1>ABOUT ALGO A1</h1>
     <p class="subtitle">Built for Transparency &amp; Discipline</p>
-    <div class="info-card left">
-      <h3>About Us</h3>
-      <p>We are purely software developers specializing in coding custom Pine Script indicators and automated trading bots. Every indicator and bot we code goes through structured testing and clear documentation before release. We focus on clean logic, Risk Management, straight forward setup, and transparent updates so users can evaluate our tools independently.</p>
-      <p>We do not offer financial advice, manage funds, or promote forex trading in India—our role is strictly limited to building standalone software tools that help traders execute trades with discipline.</p>
+    <div class="desktop-grid-2">
+      <div class="info-card left">
+        <h3>About Us</h3>
+        <p>We are purely software developers specializing in coding custom Pine Script indicators and automated trading bots. Every indicator and bot we code goes through structured testing and clear documentation before release. We focus on clean logic, Risk Management, straight forward setup, and transparent updates so users can evaluate our tools independently.</p>
+        <p>We do not offer financial advice, manage funds, or promote forex trading in India—our role is strictly limited to building standalone software tools that help traders execute trades with discipline.</p>
+      </div>
+      <div class="info-card left">
+        <h3>Why We Built Algo A1</h3>
+        <p>Most retail traders struggle not from a lack of ideas, but from inconsistent execution. Algo A1 was created to turn structured trading rules into reliable, repeatable automation for global traders.</p>
+      </div>
     </div>
-    <div class="info-card left">
-      <h3>Why We Built Algo A1</h3>
-      <p>Most retail traders struggle not from a lack of ideas, but from inconsistent execution. Algo A1 was created to turn structured trading rules into reliable, repeatable automation for global traders.</p>
-    </div>
-    <div class="info-card left">
-      <h3>Our Core Principles</h3>
-      <ul class="feature-list">
-        <li><span class="icon">🚫</span><span><strong>No Signal Selling:</strong> We build automation software, not paid tip or call groups.</span></li>
-        <li><span class="icon">🚫</span><span><strong>No Account Handling:</strong> You stay in complete control of your capital at all times.</span></li>
-        <li><span class="icon">🚫</span><span><strong>No Guaranteed Profits:</strong> Every market carries risk, and past or forward-test stats never promise future gains.</span></li>
-        <li><span class="icon">🧠</span><span><strong>Rules Over Emotion:</strong> Trades follow predefined technical logic rather than impulse or hype.</span></li>
-        <li><span class="icon">📄</span><span><strong>Clear Documentation:</strong> Every indicator and bot includes straightforward setup notes so you know how it behaves.</span></li>
-        <li><span class="icon">🎚️</span><span><strong>User-Defined Risk:</strong> Position sizing and risk limits stay in your hands, not locked behind hidden defaults.</span></li>
-        <li><span class="icon">📊</span><span><strong>Proof First:</strong> Every update is backed by live forward-testing logs on our official channels.</span></li>
-      </ul>
-    </div>
-    <div class="info-card left">
-      <h3>Important Terms, Risk &amp; Legality</h3>
-      <ul class="feature-list">
-        <li><span class="icon">🌐</span><span><strong>Regulatory &amp; Regional Scope:</strong> Under the FEMA Act, Indian users are not allowed to trade forex. The software bots &amp; Pine Script indicators are built specially for global traders, not for Indian traders. Indian traders can use the Pine Script indicator to trade only on FIU &amp; SEBI-registered platforms in compliance with local broker rules.</span></li>
-        <li><span class="icon">🧭</span><span><strong>Manual vs. Automatic Mode:</strong> We strongly advise Indian users to use the Pine Script indicator for manual trading only. Automated mode is intended strictly for users outside India. If you choose to use automated features regardless, you do so entirely at your own risk—we are not responsible for your trading decisions or any associated risks.</span></li>
-        <li><span class="icon">⚖️</span><span><strong>Educational Purpose &amp; Compliance:</strong> The coded software is for educational purposes only. Using it for personal trading is your own decision; we are not responsible for FEMA or any legal act violation in India.</span></li>
-        <li><span class="icon">⚠️</span><span><strong>Risk &amp; Liability:</strong> Previous stats don't guarantee future results. You are solely responsible for your decisions, your profits or losses, and any technical or broker execution risks.</span></li>
-        <li><span class="icon">🛡️</span><span><strong>Service Boundaries:</strong> No signal selling, no account handling, and no guaranteed returns promised. We are also not SEBI-registered, and we do not promote forex trading or forex brokers in India. Please consult your legal or financial advisor before using our services.</span></li>
-      </ul>
+    <div class="desktop-grid-2">
+      <div class="info-card left">
+        <h3>Our Core Principles</h3>
+        <ul class="feature-list">
+          <li><span class="icon">🚫</span><span><strong>No Signal Selling:</strong> We build automation software, not paid tip or call groups.</span></li>
+          <li><span class="icon">🚫</span><span><strong>No Account Handling:</strong> You stay in complete control of your capital at all times.</span></li>
+          <li><span class="icon">🚫</span><span><strong>No Guaranteed Profits:</strong> Every market carries risk, and past or forward-test stats never promise future gains.</span></li>
+          <li><span class="icon">🧠</span><span><strong>Rules Over Emotion:</strong> Trades follow predefined technical logic rather than impulse or hype.</span></li>
+          <li><span class="icon">📄</span><span><strong>Clear Documentation:</strong> Every indicator and bot includes straightforward setup notes so you know how it behaves.</span></li>
+          <li><span class="icon">🎚️</span><span><strong>User-Defined Risk:</strong> Position sizing and risk limits stay in your hands, not locked behind hidden defaults.</span></li>
+          <li><span class="icon">📊</span><span><strong>Proof First:</strong> Every update is backed by live forward-testing logs on our official channels.</span></li>
+        </ul>
+      </div>
+      <div class="info-card left">
+        <h3>Important Terms, Risk &amp; Legality</h3>
+        <ul class="feature-list">
+          <li><span class="icon">🌐</span><span><strong>Regulatory &amp; Regional Scope:</strong> Under the FEMA Act, Indian users are not allowed to trade forex. The software bots &amp; Pine Script indicators are built specially for global traders, not for Indian traders. Indian traders can use the Pine Script indicator to trade only on FIU &amp; SEBI-registered platforms in compliance with local broker rules.</span></li>
+          <li><span class="icon">🧭</span><span><strong>Manual vs. Automatic Mode:</strong> We strongly advise Indian users to use the Pine Script indicator for manual trading only. Automated mode is intended strictly for users outside India. If you choose to use automated features regardless, you do so entirely at your own risk—we are not responsible for your trading decisions or any associated risks.</span></li>
+          <li><span class="icon">⚖️</span><span><strong>Educational Purpose &amp; Compliance:</strong> The coded software is for educational purposes only. Using it for personal trading is your own decision; we are not responsible for FEMA or any legal act violation in India.</span></li>
+          <li><span class="icon">⚠️</span><span><strong>Risk &amp; Liability:</strong> Previous stats don't guarantee future results. You are solely responsible for your decisions, your profits or losses, and any technical or broker execution risks.</span></li>
+          <li><span class="icon">🛡️</span><span><strong>Service Boundaries:</strong> No signal selling, no account handling, and no guaranteed returns promised. We are also not SEBI-registered, and we do not promote forex trading or forex brokers in India. Please consult your legal or financial advisor before using our services.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -212,22 +350,28 @@
     <div class="category-tag">GET IN TOUCH</div>
     <h1>CONTACT US</h1>
     <p class="subtitle">Official Channels &amp; Support</p>
-    <div class="info-card">
-      <h2>Have questions about setup or early testing?</h2>
-      <p>Reach out through our official channels below. Beware of fake impersonator accounts—we never DM first asking for money.</p>
-    </div>
-    <div class="links-stack">
-      <a href="https://t.me/Algo_A1_Group" target="_blank" rel="noopener" class="btn btn-primary">📥 MESSAGE</a>
-    </div>
+    <div class="desktop-grid-2">
+      <div class="desktop-col">
+        <div class="info-card">
+          <h2>Have questions about setup or early testing?</h2>
+          <p>Reach out through our official channels below. Beware of fake impersonator accounts—we never DM first asking for money.</p>
+        </div>
+        <div class="links-stack">
+          <a href="https://t.me/Algo_A1_Group" target="_blank" rel="noopener" class="btn btn-primary">📥 MESSAGE</a>
+        </div>
+      </div>
 
-    <div class="section-subhead">
-      <h2>FOLLOW US</h2>
-      <p class="subtitle">Social &amp; Community Channels</p>
-    </div>
-    <div class="links-stack">
-      <a href="https://www.youtube.com/@algo_a1_youtube" target="_blank" rel="noopener" class="btn btn-secondary">▶️ YOUTUBE</a>
-      <a href="https://www.instagram.com/algo_a1?dmpr=NWNldzhpb2c1eXgx" target="_blank" rel="noopener" class="btn btn-secondary">📸 INSTAGRAM</a>
-      <a href="https://whatsapp.com/channel/0029VbDeq1pH5JM85vGMQJ27" target="_blank" rel="noopener" class="btn btn-secondary">💬 WHATSAPP</a>
+      <div class="info-card" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="section-subhead">
+          <h2>FOLLOW US</h2>
+          <p class="subtitle">Social &amp; Community Channels</p>
+        </div>
+        <div class="links-stack social-row-desktop" style="margin-bottom:0;">
+          <a href="https://www.youtube.com/@algo_a1_youtube" target="_blank" rel="noopener" class="btn btn-secondary">▶️ YOUTUBE</a>
+          <a href="https://www.instagram.com/algo_a1?dmpr=NWNldzhpb2c1eXgx" target="_blank" rel="noopener" class="btn btn-secondary">📸 INSTAGRAM</a>
+          <a href="https://whatsapp.com/channel/0029VbDeq1pH5JM85vGMQJ27" target="_blank" rel="noopener" class="btn btn-secondary">💬 WHATSAPP</a>
+        </div>
+      </div>
     </div>
   </div>
 
