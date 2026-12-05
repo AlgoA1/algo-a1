@@ -8,16 +8,37 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 32px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .tab-radio{position:absolute;opacity:0;pointer-events:none}
   .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:20}
   .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
   .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
   .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px;position:relative;z-index:25}
-  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s;pointer-events:auto}
+  .tab-btn{display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s;user-select:none}
   .tab-btn:hover{color:#ecfdf5}
-  .tab-btn.active{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;box-shadow:0 4px 12px rgba(52,211,153,.25)}
+
+  /* Pure CSS Active Tab Highlighting */
+  #radio-home:checked ~ .header-wrap label[for="radio-home"],
+  #radio-product:checked ~ .header-wrap label[for="radio-product"],
+  #radio-about:checked ~ .header-wrap label[for="radio-about"],
+  #radio-contact:checked ~ .header-wrap label[for="radio-contact"]{
+    background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);
+    color:#04130b;
+    font-weight:800;
+    box-shadow:0 4px 12px rgba(52,211,153,.25);
+  }
+
   .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;position:relative;z-index:1}
-  .tab-panel.active{display:flex;animation:fadeIn .25s ease}
+
+  /* Pure CSS Tab Panel Switching */
+  #radio-home:checked ~ #tab-home,
+  #radio-product:checked ~ #tab-product,
+  #radio-about:checked ~ #tab-about,
+  #radio-contact:checked ~ #tab-contact{
+    display:flex;
+    animation:fadeIn .25s ease;
+  }
+
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   .hero-brand,.hero-actions,.desktop-grid-2{width:100%;display:flex;flex-direction:column;align-items:center}
   .avatar-ring{width:104px;height:104px;border-radius:50%;padding:2px;background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);box-shadow:0 0 26px rgba(52,211,153,.28);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
@@ -97,7 +118,7 @@
       font-size: 13.5px;
     }
 
-    #tab-home.active {
+    #radio-home:checked ~ #tab-home {
       width: 100%;
       flex: 1;
       display: grid;
@@ -161,9 +182,9 @@
       font-size: 14.5px;
     }
 
-    #tab-product.active,
-    #tab-about.active,
-    #tab-contact.active {
+    #radio-product:checked ~ #tab-product,
+    #radio-about:checked ~ #tab-about,
+    #radio-contact:checked ~ #tab-contact {
       width: 100%;
       flex: 1;
       justify-content: center;
@@ -228,6 +249,11 @@
 </head>
 <body>
 <div class="container">
+  <input type="radio" name="main-nav" id="radio-home" class="tab-radio" checked />
+  <input type="radio" name="main-nav" id="radio-product" class="tab-radio" />
+  <input type="radio" name="main-nav" id="radio-about" class="tab-radio" />
+  <input type="radio" name="main-nav" id="radio-contact" class="tab-radio" />
+
   <div class="header-wrap">
     <div class="top-bar">
       <span>ALGO A1</span>
@@ -235,14 +261,14 @@
     </div>
 
     <div class="nav-tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="home">Home</button>
-      <button type="button" class="tab-btn" data-tab="product">Product</button>
-      <button type="button" class="tab-btn" data-tab="about">About</button>
-      <button type="button" class="tab-btn" data-tab="contact">Contact</button>
+      <label for="radio-home" class="tab-btn">Home</label>
+      <label for="radio-product" class="tab-btn">Product</label>
+      <label for="radio-about" class="tab-btn">About</label>
+      <label for="radio-contact" class="tab-btn">Contact</label>
     </div>
   </div>
 
-  <div id="tab-home" class="tab-panel active">
+  <div id="tab-home" class="tab-panel">
     <div class="hero-brand">
       <div class="avatar-ring"><div class="avatar-inner">
         <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
@@ -434,17 +460,6 @@
 
 <script>
   const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pub?gid=569539604&single=true&output=csv";
-
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-tab');
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      const panel = document.getElementById('tab-' + targetTab);
-      if (panel) panel.classList.add('active');
-      btn.classList.add('active');
-    });
-  });
 
   document.querySelectorAll('[data-notice]').forEach(btn => {
     btn.addEventListener('click', () => {
