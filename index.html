@@ -8,15 +8,16 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 32px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+  .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:20}
   .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
   .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
-  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px}
-  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s}
+  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px;position:relative;z-index:25}
+  .tab-btn{background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s;pointer-events:auto}
+  .tab-btn:hover{color:#ecfdf5}
   .tab-btn.active{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;box-shadow:0 4px 12px rgba(52,211,153,.25)}
-  .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;animation:fadeIn .25s ease}
-  .tab-panel.active{display:flex}
+  .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;position:relative;z-index:1}
+  .tab-panel.active{display:flex;animation:fadeIn .25s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   .hero-brand,.hero-actions,.desktop-grid-2{width:100%;display:flex;flex-direction:column;align-items:center}
   .avatar-ring{width:104px;height:104px;border-radius:50%;padding:2px;background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);box-shadow:0 0 26px rgba(52,211,153,.28);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
@@ -233,11 +234,11 @@
       <div class="status-pill"><span class="status-dot"></span><span>OFFICIAL</span></div>
     </div>
 
-    <div class="nav-tabs">
-      <button type="button" class="tab-btn active" onclick="switchTab('home',this)">Home</button>
-      <button type="button" class="tab-btn" onclick="switchTab('product',this)">Product</button>
-      <button type="button" class="tab-btn" onclick="switchTab('about',this)">About</button>
-      <button type="button" class="tab-btn" onclick="switchTab('contact',this)">Contact</button>
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="home">Home</button>
+      <button type="button" class="tab-btn" data-tab="product">Product</button>
+      <button type="button" class="tab-btn" data-tab="about">About</button>
+      <button type="button" class="tab-btn" data-tab="contact">Contact</button>
     </div>
   </div>
 
@@ -287,11 +288,11 @@
 
       <div class="grid">
         <a href="https://www.myfxbook.com/members/algo_a1/test-1/12340494" target="_blank" rel="noopener" class="grid-card"><span>🔍</span><h3>Verify Bot Performance</h3></a>
-        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pubhtml?gid=569539604&single=true" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
+        <a href="https://docs.google.com/spreadsheets/d/1iqcLnz5Uqxi7hB_Fwf5kvIUJwIx6nGAbGXNXzYsAADc/edit?gid=569539604#gid=569539604" id="openSheetModalBtn" class="grid-card"><span>🛡️</span><h3>Bot Performance Results</h3></a>
       </div>
 
       <div class="links-stack">
-        <button type="button" onclick="showNotice('buyHome')" class="btn btn-primary">BUY</button>
+        <button type="button" data-notice="buyHome" class="btn btn-primary">BUY</button>
         <div id="buyHome" class="toast">🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.</div>
       </div>
     </div>
@@ -313,9 +314,9 @@
           </ul>
         </div>
         <div class="links-stack">
-          <button type="button" onclick="showNotice('indProd')" class="btn btn-primary"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
+          <button type="button" data-notice="indProd" class="btn btn-primary"><span>📈 INDICATOR</span><span class="btn-sub">( For Manual Trading ) *</span></button>
           <div id="indProd" class="toast">🎁 Indicator access &amp; details launching soon! Join our Telegram channel for updates.</div>
-          <button type="button" onclick="showNotice('botProd')" class="btn btn-primary"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
+          <button type="button" data-notice="botProd" class="btn btn-primary"><span>🤖 BOT</span><span class="btn-sub">( For Automatic Trading ) *</span></button>
           <div id="botProd" class="toast">🎁 Public release &amp; pricing opening soon! Join our Telegram channel to get notified first.</div>
         </div>
       </div>
@@ -434,16 +435,23 @@
 <script>
   const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pub?gid=569539604&single=true&output=csv";
 
-  function switchTab(tab,btn){
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-'+tab).classList.add('active');
-    btn.classList.add('active');
-  }
-  function showNotice(id){
-    const el=document.getElementById(id);
-    el.style.display=el.style.display==='block'?'none':'block';
-  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + targetTab);
+      if (panel) panel.classList.add('active');
+      btn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-notice]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.getAttribute('data-notice'));
+      if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    });
+  });
 
   function parseCSV(csvText) {
     const rows = [];
@@ -462,4 +470,125 @@
         } else {
           inQuotes = !inQuotes;
         }
-      } else if (char === ',' && !in
+      } else if (char === ',' && !inQuotes) {
+        row.push(cell.trim());
+        cell = "";
+      } else if ((char === '\n' || char === '\r') && !inQuotes) {
+        if (char === '\r' && nextChar === '\n') i++;
+        row.push(cell.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += char;
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+    }
+    return rows;
+  }
+
+  function formatRowCells(row, colCount) {
+    return Array.from({ length: colCount }, (_, idx) => {
+      const val = row[idx] || "";
+      let cls = "";
+      if (idx === 9 || idx === 13) {
+        const numeric = parseFloat(val.replace(/[^0-9.-]+/g, ""));
+        if (!isNaN(numeric)) {
+          cls = numeric < 0 ? "profit-neg" : "profit-pos";
+        }
+      }
+      return `<td class="${cls}">${val}</td>`;
+    }).join("");
+  }
+
+  const openSheetBtn = document.getElementById("openSheetModalBtn");
+  const closeSheetBtn = document.getElementById("closeSheetModalBtn");
+  const sheetModal = document.getElementById("sheetModal");
+  const sheetStatus = document.getElementById("sheetStatus");
+  const sheetTable = document.getElementById("sheetTable");
+  let isSheetLoaded = false;
+
+  async function renderSheetTable() {
+    sheetStatus.style.display = "block";
+    sheetStatus.textContent = "Loading forward-testing results...";
+    sheetTable.style.display = "none";
+
+    try {
+      const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Network response was not ok");
+      const csvText = await response.text();
+      const rows = parseCSV(csvText);
+
+      if (!rows.length) {
+        sheetStatus.textContent = "No data found in the spreadsheet.";
+        return;
+      }
+
+      let headerIndex = rows.findIndex(r =>
+        r.some(c => /^date$/i.test(c)) && r.some(c => /symbol/i.test(c))
+      );
+      if (headerIndex === -1) headerIndex = 0;
+
+      const headers = rows[headerIndex];
+      const colCount = headers.length;
+      const summaryRows = rows.slice(0, headerIndex).filter(r => r.some(cell => cell !== ""));
+      const bodyRows = rows.slice(headerIndex + 1).filter(r => r.some(cell => cell !== ""));
+
+      const thead = sheetTable.querySelector("thead");
+      const tbody = sheetTable.querySelector("tbody");
+
+      const summaryHtml = summaryRows.map(r => {
+        const nonEmpty = r.filter(c => c !== "");
+        if (nonEmpty.length === 1 && !r[0]) {
+          return `<tr class="summary-row"><td colspan="${colCount}">${nonEmpty[0]}</td></tr>`;
+        }
+        return `<tr class="summary-row">${formatRowCells(r, colCount)}</tr>`;
+      }).join("");
+
+      thead.innerHTML = `${summaryHtml}<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+
+      tbody.innerHTML = bodyRows.map(r => {
+        const isMonthHeader = r[0] !== "" && r.slice(1).every(c => !c || c === "");
+        if (isMonthHeader) {
+          return `<tr class="month-row"><td colspan="${colCount}">${r[0]}</td></tr>`;
+        }
+        return `<tr>${formatRowCells(r, colCount)}</tr>`;
+      }).join("");
+
+      sheetStatus.style.display = "none";
+      sheetTable.style.display = "table";
+      isSheetLoaded = true;
+    } catch (error) {
+      sheetStatus.textContent = "Unable to load sheet data automatically. Please try again later.";
+    }
+  }
+
+  openSheetBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    sheetModal.classList.add("open");
+    if (!isSheetLoaded) {
+      renderSheetTable();
+    }
+  });
+
+  closeSheetBtn.addEventListener("click", () => {
+    sheetModal.classList.remove("open");
+  });
+
+  sheetModal.addEventListener("click", (e) => {
+    if (e.target === sheetModal) {
+      sheetModal.classList.remove("open");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheetModal.classList.contains("open")) {
+      sheetModal.classList.remove("open");
+    }
+  });
+</script>
+</body>
+</html>
