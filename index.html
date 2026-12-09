@@ -5,20 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Algo A1 | Automated Trading Bot</title>
 <style>
-  html{scroll-behavior:smooth}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 50% 15%,#0e3824 0%,#07140e 45%,#040a07 100%);color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px 14px 32px}
   .container{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:sticky;top:12px;z-index:20}
+  .tab-radio{position:absolute;opacity:0;pointer-events:none}
+  .header-wrap{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:20}
   .top-bar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8ba396}
   .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,48,32,.75);border:1px solid rgba(52,211,153,.25);color:#d1fae5;font-weight:600;font-size:10px}
   .status-dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
-  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.9);border:1px solid rgba(52,211,153,.25);border-radius:14px;padding:4px;margin-bottom:18px;backdrop-filter:blur(8px)}
-  .tab-btn{display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s;text-decoration:none}
+  .nav-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.2);border-radius:14px;padding:4px;margin-bottom:16px;position:relative;z-index:25}
+  .tab-btn{display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:#9ca3af;font:600 12px inherit;padding:8px 4px;border-radius:10px;cursor:pointer;transition:.2s;user-select:none}
   .tab-btn:hover{color:#ecfdf5}
-  .tab-btn.active{background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);color:#04130b;font-weight:800;box-shadow:0 4px 12px rgba(52,211,153,.25)}
 
-  .page-section{width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:24px;scroll-margin-top:110px}
+  /* Active Tab Highlighting */
+  #radio-home:checked ~ .header-wrap label[for="radio-home"],
+  #radio-product:checked ~ .header-wrap label[for="radio-product"],
+  #radio-about:checked ~ .header-wrap label[for="radio-about"],
+  #radio-contact:checked ~ .header-wrap label[for="radio-contact"]{
+    background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);
+    color:#04130b;
+    font-weight:800;
+    box-shadow:0 4px 12px rgba(52,211,153,.25);
+  }
+
+  .tab-panel{display:none;width:100%;flex-direction:column;align-items:center;position:relative;z-index:1}
+
+  /* Dedicated Tab Panel Switching */
+  #radio-home:checked ~ #tab-home,
+  #radio-product:checked ~ #tab-product,
+  #radio-about:checked ~ #tab-about,
+  #radio-contact:checked ~ #tab-contact{
+    display:flex;
+    animation:fadeIn .25s ease;
+  }
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
   .hero-brand,.hero-actions,.desktop-grid-2{width:100%;display:flex;flex-direction:column;align-items:center}
   .avatar-ring{width:104px;height:104px;border-radius:50%;padding:2px;background:linear-gradient(90deg,#a7f3d0 0%,#34d399 100%);box-shadow:0 0 26px rgba(52,211,153,.28);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
   .avatar-inner{width:100%;height:100%;border-radius:50%;padding:4px;overflow:hidden;background:#07140e;display:flex;align-items:center;justify-content:center}
@@ -48,33 +69,35 @@
   .btn-secondary:hover{background:rgba(20,50,35,.95);border-color:#34d399}
   .toast{display:none;width:100%;padding:10px 14px;margin-top:-2px;border-radius:10px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;font-size:12px;font-weight:500}
   .grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .grid-card,#section-home .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:14px 12px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.15s}
-  .grid-card:hover,#section-home .grid-card:hover{background:rgba(20,50,35,.9);border-color:#34d399;transform:translateY(-2px)}
-  .grid-card span,#section-home .grid-card span{font-size:16px;display:block;width:100%;text-align:center;margin-bottom:4px}
-  .grid-card h3,#section-home .grid-card h3{width:100%;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#e5e7eb;line-height:1.35}
+  .grid-card,#tab-home .grid-card{background:rgba(13,33,23,.65);border:1px solid rgba(52,211,153,.16);border-radius:14px;padding:14px 12px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.15s}
+  .grid-card:hover,#tab-home .grid-card:hover{background:rgba(20,50,35,.9);border-color:#34d399;transform:translateY(-2px)}
+  .grid-card span,#tab-home .grid-card span{font-size:16px;display:block;width:100%;text-align:center;margin-bottom:4px}
+  .grid-card h3,#tab-home .grid-card h3{width:100%;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#e5e7eb;line-height:1.35}
   .disclaimer{width:100%;font-size:11px;line-height:1.55;color:#d1fae5;background:rgba(13,33,23,.75);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:14px;text-align:left}
   .disclaimer strong{color:#34d399}
 
   /* ==================== FULL-SCREEN DESKTOP VIEW (>= 768px) ==================== */
   @media (min-width: 768px) {
     body {
-      padding: 24px 36px 44px;
+      padding: 24px 36px 36px;
     }
     .container {
       width: 100%;
       max-width: 100%;
+      min-height: calc(100vh - 60px);
+      justify-content: space-between;
     }
     .header-wrap {
       width: 100%;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      background: rgba(13, 33, 23, 0.88);
+      background: rgba(13, 33, 23, 0.72);
       border: 1px solid rgba(52, 211, 153, 0.22);
       border-radius: 18px;
       padding: 14px 28px;
-      margin-bottom: 28px;
-      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
     }
     .top-bar {
       width: auto;
@@ -95,14 +118,9 @@
       font-size: 13.5px;
     }
 
-    .page-section {
+    #radio-home:checked ~ #tab-home {
       width: 100%;
-      margin-bottom: 32px;
-      scroll-margin-top: 96px;
-    }
-
-    #section-home {
-      width: 100%;
+      flex: 1;
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 48px;
@@ -111,6 +129,7 @@
       border: 1px solid rgba(52, 211, 153, 0.18);
       border-radius: 24px;
       padding: 44px 56px;
+      margin-bottom: 24px;
     }
     .hero-brand {
       align-items: flex-start;
@@ -156,13 +175,20 @@
     .hero-actions .links-stack:last-child {
       margin-bottom: 0;
     }
-    #section-home .grid-card {
+    #tab-home .grid-card {
       padding: 22px 16px;
     }
-    #section-home .grid-card h3 {
+    #tab-home .grid-card h3 {
       font-size: 14.5px;
     }
 
+    #radio-product:checked ~ #tab-product,
+    #radio-about:checked ~ #tab-about,
+    #radio-contact:checked ~ #tab-contact {
+      width: 100%;
+      flex: 1;
+      justify-content: center;
+    }
     .desktop-grid-2 {
       width: 100%;
       display: grid;
@@ -170,9 +196,6 @@
       gap: 24px;
       align-items: stretch;
       margin-bottom: 24px;
-    }
-    .desktop-grid-2:last-child {
-      margin-bottom: 0;
     }
     .desktop-grid-2 > .info-card {
       margin-bottom: 0;
@@ -226,21 +249,26 @@
 </head>
 <body>
 <div class="container">
+  <input type="radio" name="main-nav" id="radio-home" class="tab-radio" checked />
+  <input type="radio" name="main-nav" id="radio-product" class="tab-radio" />
+  <input type="radio" name="main-nav" id="radio-about" class="tab-radio" />
+  <input type="radio" name="main-nav" id="radio-contact" class="tab-radio" />
+
   <div class="header-wrap">
     <div class="top-bar">
       <span>ALGO A1</span>
       <div class="status-pill"><span class="status-dot"></span><span>OFFICIAL</span></div>
     </div>
 
-    <nav class="nav-tabs" aria-label="Main Navigation">
-      <a href="#section-home" class="tab-btn active" data-section="section-home">Home</a>
-      <a href="#section-product" class="tab-btn" data-section="section-product">Product</a>
-      <a href="#section-about" class="tab-btn" data-section="section-about">About</a>
-      <a href="#section-contact" class="tab-btn" data-section="section-contact">Contact</a>
-    </nav>
+    <div class="nav-tabs" role="tablist">
+      <label for="radio-home" class="tab-btn">Home</label>
+      <label for="radio-product" class="tab-btn">Product</label>
+      <label for="radio-about" class="tab-btn">About</label>
+      <label for="radio-contact" class="tab-btn">Contact</label>
+    </div>
   </div>
 
-  <section id="section-home" class="page-section">
+  <div id="tab-home" class="tab-panel">
     <div class="hero-brand">
       <div class="avatar-ring"><div class="avatar-inner">
         <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
@@ -294,9 +322,9 @@
         <div id="buyHome" class="toast">🎁 Public access &amp; free testing launching soon! Join our Telegram channel above for updates.</div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="section-product" class="page-section">
+  <div id="tab-product" class="tab-panel">
     <div class="category-tag">SOFTWARE OVERVIEW</div>
     <h1>ALGO A1 BOT</h1>
     <p class="subtitle">Automated Execution Software</p>
@@ -329,9 +357,9 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="section-about" class="page-section">
+  <div id="tab-about" class="tab-panel">
     <div class="category-tag">OUR MISSION</div>
     <h1>ABOUT ALGO A1</h1>
     <p class="subtitle">Built for Transparency &amp; Discipline</p>
@@ -372,9 +400,9 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="section-contact" class="page-section">
+  <div id="tab-contact" class="tab-panel">
     <div class="category-tag">GET IN TOUCH</div>
     <h1>CONTACT US</h1>
     <p class="subtitle">Official Channels &amp; Support</p>
@@ -401,7 +429,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <div class="disclaimer">
     <strong>Disclaimer:</strong> Under the FEMA Act, Indian users are not allowed to trade forex. The software bots &amp; Pine Script indicators are built specially for global traders, not for Indian traders. Indian traders can use the Pine Script indicator to trade only on FIU &amp; SEBI-registered platforms in compliance with local broker rules. The coded software is for educational purposes only—using it for personal trading is your own decision, and we are not responsible for any legal act violation in India. Previous stats don't guarantee future results. You are solely responsible for your decisions, your profits or losses, and any technical or broker execution risks. No signal selling, no account handling, and not SEBI-registered investment advice.
@@ -432,33 +460,6 @@
 
 <script>
   const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVTFHhlmX8muX4lO6whGirik7GFsTmb8kWqZS94d28t894-PgHtOHaBif_mjfEhKUoH85Mq5RRCut9/pub?gid=569539604&single=true&output=csv";
-
-  const navLinks = document.querySelectorAll('.nav-tabs .tab-btn');
-  const pageSections = document.querySelectorAll('.page-section');
-
-  function setActiveNav(sectionId) {
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
-    });
-  }
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      const targetId = link.getAttribute('data-section');
-      if (targetId) setActiveNav(targetId);
-    });
-  });
-
-  window.addEventListener('scroll', () => {
-    let currentId = 'section-home';
-    pageSections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 160) {
-        currentId = sec.id;
-      }
-    });
-    setActiveNav(currentId);
-  }, { passive: true });
 
   document.querySelectorAll('[data-notice]').forEach(btn => {
     btn.addEventListener('click', () => {
