@@ -287,23 +287,6 @@
     #section-home .hero-brand{min-height:500px}
     .scene-art{background-size:cover;background-position:center 48%}
   }
-  @media (max-width:767px){
-    #section-home{min-height:900px;padding:28px 14px 30px;border-radius:20px}
-    #section-home .hero-brand{min-height:360px;width:100%;overflow:visible}
-    #section-home .hero-actions{position:relative;z-index:2}
-    .trading-scene{display:block !important;visibility:visible !important;opacity:1 !important;inset:0 !important;min-height:100% !important}
-    .scene-art{
-      inset:-2% -28%;width:156%;height:104%;
-      background-size:cover;background-position:center center;
-      opacity:.96;filter:saturate(1.14) brightness(.96) contrast(1.16);
-      animation:glassArtworkFloatMobile 6.5s ease-in-out infinite alternate;
-    }
-    @keyframes glassArtworkFloatMobile{
-      0%{transform:translate3d(-1.5%,.3%,-8px) scale(1.01) rotateX(1deg) rotateY(-1.4deg)}
-      50%{transform:translate3d(1.2%,-.6%,22px) scale(1.07) rotateX(-1deg) rotateY(1.8deg)}
-      100%{transform:translate3d(-.4%,.4%,6px) scale(1.03) rotateX(.7deg) rotateY(-.8deg)}
-    }
-  }
 
 
 /* Animated data points travelling node-to-node across the supplied constellation image */
@@ -318,6 +301,29 @@
 
   @media (prefers-reduced-motion:reduce){
     .scene-art{animation:none !important;transform:scale(1.04) !important}
+  }
+
+
+  /* Mobile: restore the layout from the user's original HTML.
+     The constellation background and its moving points are desktop-only. */
+  @media (max-width:767px) {
+    .trading-scene { display:none !important; }
+    #section-home {
+      position:static !important;
+      isolation:auto !important;
+      overflow:visible !important;
+      min-height:0 !important;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:transparent !important;
+    }
+    #section-home .hero-brand {
+      min-height:0 !important;
+      width:100% !important;
+      overflow:visible !important;
+      justify-content:flex-start !important;
+    }
   }
 
 </style>
