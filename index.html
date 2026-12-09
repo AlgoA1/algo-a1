@@ -249,6 +249,100 @@
   .sheet-table tr.month-row td{background:rgba(52,211,153,.12);color:#fff;font-weight:800;text-align:left;letter-spacing:.03em}
   .profit-pos{color:#34d399;font-weight:700}
   .profit-neg{color:#f87171;font-weight:700}
+
+  /* ==================== FULL-PANEL 3D MARKET BACKGROUND ==================== */
+  #section-home{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    border-radius:24px;
+    background:linear-gradient(135deg,rgba(7,25,17,.76),rgba(8,37,25,.58));
+  }
+  #section-home > :not(.trading-scene){position:relative;z-index:2}
+  #section-home .hero-brand{position:relative;min-height:500px;justify-content:center}
+  .trading-scene{
+    position:absolute !important;z-index:0;display:block !important;
+    inset:0 !important;width:100%;height:100%;min-height:100%;
+    overflow:hidden;pointer-events:none;opacity:1;perspective:1100px;
+    -webkit-mask-image:none !important;mask-image:none !important;
+  }
+  .trading-scene::before{
+    content:"";position:absolute;inset:-8%;
+    background:
+      radial-gradient(ellipse at 18% 25%,rgba(52,211,153,.22),transparent 34%),
+      radial-gradient(ellipse at 78% 30%,rgba(16,185,129,.18),transparent 36%),
+      radial-gradient(ellipse at 52% 88%,rgba(110,231,183,.13),transparent 42%);
+    filter:blur(24px);animation:marketGlow 8s ease-in-out infinite alternate;
+  }
+  .trading-scene::after{
+    content:"";position:absolute;left:-12%;top:40%;width:124%;height:42%;opacity:.7;
+    background:
+      linear-gradient(166deg,transparent 0 23%,rgba(110,231,183,.04) 23.3%,rgba(110,231,183,.68) 23.7%,rgba(52,211,153,.1) 24.3%,transparent 25% 100%),
+      linear-gradient(166deg,transparent 0 49%,rgba(52,211,153,.03) 49.3%,rgba(52,211,153,.38) 49.7%,transparent 50.4% 100%),
+      linear-gradient(166deg,transparent 0 75%,rgba(52,211,153,.025) 75.3%,rgba(110,231,183,.24) 75.7%,transparent 76.4% 100%);
+    filter:drop-shadow(0 0 10px rgba(52,211,153,.55));
+    animation:priceWave 11s ease-in-out infinite alternate;
+  }
+  .trading-scene .scene-grid{
+    display:block !important;position:absolute;left:-12%;bottom:-38%;width:124%;height:88%;
+    background-image:linear-gradient(rgba(110,231,183,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,183,.13) 1px,transparent 1px);
+    background-size:58px 48px;border:1px solid rgba(110,231,183,.13);
+    transform:rotateX(62deg) rotateZ(-7deg);transform-origin:center top;
+    opacity:.48;filter:drop-shadow(0 0 16px rgba(16,185,129,.18));
+    animation:gridDrift 16s linear infinite;
+  }
+  .trading-scene .orbit{
+    position:absolute;left:50%;top:54%;width:112%;height:76%;
+    border:1px solid rgba(110,231,183,.13);border-radius:26px;
+    background:linear-gradient(145deg,rgba(167,243,208,.035),rgba(16,185,129,.012));
+    box-shadow:0 18px 55px rgba(0,0,0,.12),inset 0 0 55px rgba(52,211,153,.045);
+    transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-5deg);
+    animation:depthFloat 9s ease-in-out infinite;
+  }
+  .trading-scene .orbit::before,.trading-scene .orbit::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 12%,rgba(167,243,208,.12),transparent 82%)}
+  .trading-scene .orbit::after{inset:12% 8%;opacity:.35}
+  .trading-scene .orbit-core{display:none}
+  .trading-scene .candle{
+    --x:50%;--y:50%;--h:46px;--delay:0s;
+    position:absolute;left:var(--x);top:var(--y);width:clamp(8px,.9vw,15px);height:var(--h);
+    border-radius:3px;transform:translate(-50%,-50%) rotateY(-24deg) rotateX(8deg);
+    transform-style:preserve-3d;
+    background:linear-gradient(90deg,rgba(16,185,129,.48),#a7f3d0 48%,#34d399 72%,rgba(5,150,105,.65));
+    border:1px solid rgba(209,250,229,.62);
+    box-shadow:0 0 17px rgba(52,211,153,.3),8px 8px 0 rgba(5,150,105,.12),inset 0 0 8px rgba(255,255,255,.35);
+    animation:barLift 5.5s ease-in-out var(--delay) infinite;
+  }
+  .trading-scene .candle::before{content:"";position:absolute;left:50%;top:-19px;bottom:-19px;width:1px;background:linear-gradient(transparent,rgba(167,243,208,.9),transparent);box-shadow:0 0 7px rgba(52,211,153,.4)}
+  .trading-scene .candle::after{content:"";position:absolute;top:0;right:-5px;width:5px;height:100%;background:linear-gradient(180deg,rgba(52,211,153,.45),rgba(5,150,105,.16));transform:skewY(35deg);transform-origin:left top}
+  .trading-scene .candle.down{background:linear-gradient(90deg,rgba(6,78,59,.55),rgba(110,231,183,.45),rgba(16,185,129,.72));border-color:rgba(110,231,183,.55)}
+  .trading-scene .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#d1fae5;box-shadow:0 0 12px 4px rgba(52,211,153,.45);animation:sparkle 3.8s ease-in-out infinite}
+  .trading-scene .spark.s1{left:12%;top:18%;animation-delay:-1s}.trading-scene .spark.s2{left:87%;top:22%;animation-delay:-2.1s}.trading-scene .spark.s3{left:24%;top:78%;animation-delay:-.5s}.trading-scene .spark.s4{left:79%;top:73%;animation-delay:-2.8s}
+  @keyframes barLift{0%,100%{translate:0 7px;filter:brightness(.82)}50%{translate:0 -17px;filter:brightness(1.25)}}
+  @keyframes depthFloat{0%,100%{translate:0 0;opacity:.48}50%{translate:0 -12px;opacity:.9}}
+  @keyframes marketGlow{from{opacity:.62;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+  @keyframes priceWave{from{transform:translateX(-5%) skewY(-2deg)}to{transform:translateX(5%) skewY(2deg)}}
+  @keyframes sparkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.7)}}
+  @keyframes gridDrift{from{background-position:0 0}to{background-position:0 96px}}
+  @media (min-width:768px){
+    #section-home{min-height:610px;padding:44px 56px}
+    #section-home .hero-brand{min-height:500px}
+    .trading-scene .orbit{width:112%;height:82%}
+  }
+  @media (max-width:767px){
+    #section-home{min-height:900px;padding:28px 14px 30px;border-radius:20px}
+    #section-home .hero-brand{min-height:360px;width:100%;overflow:visible}
+    #section-home .hero-actions{position:relative;z-index:2}
+    .trading-scene{display:block !important;visibility:visible !important;opacity:1 !important;inset:0 !important}
+    .trading-scene .scene-grid{bottom:-18%;height:72%;background-size:38px 36px;opacity:.34}
+    .trading-scene .orbit{width:132%;height:48%;top:48%;border-radius:18px}
+    .trading-scene .candle{width:8px;height:calc(var(--h) * .78)}
+    .trading-scene::after{top:34%;height:44%;opacity:.42}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .trading-scene::before,.trading-scene::after,.trading-scene *,
+    .trading-scene *::before,.trading-scene *::after{animation:none !important}
+  }
+
 </style>
 </head>
 <body>
@@ -273,6 +367,26 @@
   </div>
 
   <div id="section-home" class="tab-panel">
+      <div class="trading-scene" aria-hidden="true">
+        <div class="scene-grid"></div>
+        <div class="orbit"></div>
+        <div class="orbit-core"></div>
+        <span class="candle" style="--x:19%;--y:43%;--h:38px;--delay:-.8s"></span>
+        <span class="candle down" style="--x:29%;--y:29%;--h:28px;--delay:-2s"></span>
+        <span class="candle" style="--x:39%;--y:20%;--h:48px;--delay:-1.3s"></span>
+        <span class="candle down" style="--x:61%;--y:24%;--h:34px;--delay:-2.6s"></span>
+        <span class="candle" style="--x:72%;--y:39%;--h:52px;--delay:-.4s"></span>
+        <span class="candle down" style="--x:83%;--y:52%;--h:30px;--delay:-1.8s"></span>
+        <span class="candle" style="--x:25%;--y:68%;--h:26px;--delay:-2.2s"></span>
+        <span class="candle" style="--x:77%;--y:76%;--h:36px;--delay:-1.1s"></span>
+        <span class="candle down" style="--x:7%;--y:56%;--h:42px;--delay:-1.6s"></span>
+        <span class="candle" style="--x:48%;--y:13%;--h:32px;--delay:-3s"></span>
+        <span class="candle down" style="--x:55%;--y:82%;--h:44px;--delay:-2.4s"></span>
+        <span class="candle" style="--x:94%;--y:47%;--h:50px;--delay:-.9s"></span>
+        <span class="candle down" style="--x:69%;--y:17%;--h:26px;--delay:-3.4s"></span>
+        <i class="spark s1"></i><i class="spark s2"></i>
+        <i class="spark s3"></i><i class="spark s4"></i>
+      </div>
     <div class="hero-brand">
       <div class="avatar-ring"><div class="avatar-inner">
         <svg viewBox="0 0 256 256" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Algo A1 Logo">
